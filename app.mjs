@@ -1,13 +1,14 @@
 import {generate} from './generate.mjs'
 import {keys,normalize} from './validate.mjs'
 const $=s=>document.querySelector(s),make=(tag,cls='')=>Object.assign(document.createElement(tag),{className:cls})
-const form=$('form'),settings=$('#settings'),info=$('#info'),board=$('#board'),aside=$('aside')
+const form=$("form"),info=$('#info'),board=$('#board'),aside=$('aside')
 const {cat,diff,qty}=form.elements
 const input=make('input','entry')
 input.autocomplete='off'
 input.autocapitalize='characters'
 input.spellcheck=false
 input.setAttribute('aria-label','Digitar letra')
+let previousTyped
 let cells,words,word,key,won,seconds,recent=[],entries,ordered
 function message(html,label='Entendi',action=()=>{}){
  $('article').innerHTML=html
@@ -15,7 +16,7 @@ function message(html,label='Entendi',action=()=>{}){
  $('#info button').onclick=()=>{info.close();action()}
  info.showModal()
 }
-$('#help').onclick=()=>message('<h2>Como jogar</h2><p>Escolha uma pista ou toque em uma casa. Toque novamente no cruzamento para trocar a direção.</p><p>Digite uma letra por casa, sem espaços. Use as setas para navegar e Backspace para apagar.</p><p><b>(?),</b> indica a parte que falta no nome ou na expressão. A bolinha ao lado de uma pista indica que você preencheu a palavra, mesmo que haja erros.</p><p>Quando todas as letras estiverem corretas, você vence!</p>')
+$('#help').onclick=()=>message('<h2>Como jogar</h2><p>Escolha uma pista ou toque em uma casa. Toque novamente no cruzamento para trocar a direção.</p><p>O destaque pula letras já preenchidas. Para corrigir uma delas, toque diretamente na casa. Use as setas para navegar e Backspace para apagar.</p><p><b>(?),</b> indica a parte que falta no nome ou na expressão. A bolinha ao lado de uma pista indica que você preencheu a palavra, mesmo que haja erros.</p><p>Quando todas as letras estiverem corretas, você vence!</p>')
 $('#pause').onclick=()=>message('<h2>Partida pausada</h2>','Continuar',()=>select(word,key,true))
 $('#clear').onclick=()=>{
  message('<h2>Limpar a grade?</h2><p>Isso apagará todas as letras desta partida.</p>','Apagar letras',()=>{
@@ -28,13 +29,13 @@ $('#clear').onclick=()=>{
  info.addEventListener('close',()=>cancel.remove(),{once:true})
 }
 $('#print').onclick=()=>window.print()
-$('.new').onclick=()=>{ $('[role=alert]').textContent='';settings.showModal() }
-$('#settings button').onclick=()=>settings.close()
+$('.new').onclick=()=>{ $('[role=alert]').textContent='';document.body.classList.add('setup');window.scrollTo(0,0) }
+$('#settings button').onclick=()=>document.body.classList.remove('setup')
 qty.oninput=()=>$('output').value=qty.value
 function tick(){
  $('time').textContent=[Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':')
 }
-setInterval(()=>{if(words&&!won&&!document.hidden&&!$('dialog[open]')){seconds++;tick()}},1000)
+setInterval(()=>{if(words&&!won&&!document.body.classList.contains('setup')&&!document.hidden&&!$('dialog[open]')){seconds++;tick()}},1000)
 function arrow(d){
  const el=make('span',d===1?'arrow':'arrow down')
  el.innerHTML='<svg viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5"/></svg>'
@@ -43,7 +44,8 @@ function arrow(d){
 function start(){
  const pool=entries.filter(w=>(!cat.value||w.category===cat.value)&&(!diff.value||w.difficulty===diff.value))
  const p=generate(pool,+qty.value,recent)
- settings.close()
+ document.body.classList.remove('setup')
+ document.body.classList.add('playing')
  words=p.words.sort((a,b)=>a.start-b.start||a.step-b.step)
  recent=[...words.map(w=>w.answer),...recent].slice(0,65)
  try{localStorage.futecross=JSON.stringify(recent)}catch{}
@@ -78,7 +80,7 @@ function start(){
      c.badge.textContent=number
      c.el.append(c.badge)
     }
-    c.badge.append(arrow(w.step))
+
    }
   })
  }
@@ -92,14 +94,16 @@ function start(){
    const row=w.row=make('button','clue'),num=make('b')
    num.textContent=w.number
    row.append(num,w.clue)
-   row.onclick=()=>select(w,w.keys.find(k=>!cells.get(k).text.textContent),true)
+   row.onclick=()=>select(w,undefined,true)
    group.append(row)
   }
  }
  aside.scrollTop=0
  refresh();select(ordered[0])
 }
-function select(w,k=w.start,focus=false){
+function select(w,k,focus=false){
+ k??=w.keys.find(j=>!cells.get(j).text.textContent)??w.start
+ previousTyped=undefined
  word=w;key=k
  for(const v of words)v.row.classList.toggle('selected',v===w)
  for(const [j,c] of cells)c.el.className='cell'+(j===key?' current':c.list.includes(w)?' lit':'')
@@ -129,14 +133,16 @@ function refresh(){
 function enter(str){
  for(const ch of normalize(str)){
   cells.get(key).text.textContent=ch
-  const next=word.keys[word.keys.indexOf(key)+1]
+  const next=word.keys.slice(word.keys.indexOf(key)+1).find(j=>!cells.get(j).text.textContent)
   if(!next)break
+  const typed=key
   select(word,next,true)
+  previousTyped=typed
  }
  refresh()
 }
 function erase(){
- if(!cells.get(key).text.textContent&&key!==word.start)select(word,key-word.step,true)
+ if(!cells.get(key).text.textContent&&key!==word.start)select(word,previousTyped??key-word.step,true)
  cells.get(key).text.textContent='';refresh()
 }
 // Uma sentinela permite apagar mesmo em teclados virtuais que ignoram campos vazios.
@@ -145,7 +151,7 @@ input.onfocus=()=>input.setSelectionRange(1,1)
 input.onbeforeinput=e=>{if(e.inputType==='deleteContentBackward'){e.preventDefault();erase()}}
 input.oninput=e=>{if(e.isComposing)return;const s=input.value;input.value=' ';enter(s)}
 document.addEventListener('keydown',e=>{
- if(!word||$('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
+ if(document.body.classList.contains('setup')||!word||$('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
  const d={ArrowRight:1,ArrowLeft:-1,ArrowUp:-64,ArrowDown:64}[e.key]
  if(d){
   const v=cells.get(key).list.find(v=>v.step===Math.abs(d))
@@ -179,5 +185,12 @@ try{
   const label=name==='CLUBES BRASIL'?'Clubes brasileiros':name[0]+name.slice(1).toLowerCase()
   cat.add(new Option(label,name))
  }
- start()
+ $('form .primary').disabled=false
 }catch(err){message('<h2>Erro ao abrir a partida</h2>');$('article').append(err.message)}
+
+// Evita que o teclado se feche e desloque a pista antes de concluir o toque.
+for(const target of [aside,board,$('#dock')]){
+ target.addEventListener('mousedown',event=>{
+  if(document.activeElement===input)event.preventDefault()
+ })
+}

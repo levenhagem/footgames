@@ -34,8 +34,8 @@ progress::-webkit-progress-value{background:var(--green)}
 progress::-moz-progress-bar{background:var(--green)}
 #score{font-size:14px;color:#506355}
 #paper{flex:1;display:grid;place-items:center;container-type:size;background:radial-gradient(#dce6df .8px,transparent 1px) center/16px 16px #fafcfb}
-#board{--size:min(45px,calc((100cqw - 44px)/max(14,var(--w))),calc((100cqh - 38px)/max(14,var(--h))));display:grid;grid-template-columns:repeat(var(--w),var(--size));grid-template-rows:repeat(var(--h),var(--size));font-size:var(--size);isolation:isolate}
-.cell{background:white;box-shadow:0 0 0 1px #34473e;position:relative;cursor:pointer;display:grid;place-items:center}
+#board{--fit:min(45px,calc((100cqw - 44px)/max(14,var(--w))),calc((100cqh - 38px)/max(14,var(--h))));display:grid;grid-template-columns:repeat(var(--w),var(--size));grid-template-rows:repeat(var(--h),var(--size));font-size:var(--size);isolation:isolate}
+.cell{background:white;outline:1px solid #34473e;outline-offset:0;min-width:0;min-height:0;position:relative;cursor:pointer;display:grid;place-items:center}
 .cell.lit{background:#bdeed6}
 .cell.current{background:#079761;color:white}
 @media(hover:hover){.cell:hover:not(.current){background:#ddf7ea}}
@@ -78,7 +78,7 @@ p{line-height:1.5}
  .tools{padding:6px 10px;gap:10px}
  progress{width:65px}
  #paper{height:min(98vw,64dvh);flex:none}
- #board{--size:min(42px,calc((100cqw - 12px)/max(12,var(--w))),calc((100cqh - 12px)/var(--h)))}
+ #board{--fit:min(42px,calc((100cqw - 12px)/max(12,var(--w))),calc((100cqh - 12px)/var(--h)))}
  section,aside{border-radius:13px}
  aside{margin:16px 0 140px;padding:14px 9px}
  #dock{display:flex;position:fixed;bottom:calc(var(--bottom,0px) + max(10px,env(safe-area-inset-bottom)));width:94%;left:3%;background:white;border:1px solid #b8dfcb;box-shadow:0 4px 24px #112b2230;border-radius:14px;min-height:82px;z-index:2}
@@ -94,7 +94,7 @@ p{line-height:1.5}
  header button,.tools,#meta,#dock,dialog,.entry,.filled:after,h1 svg{display:none!important}
  nav,main,.layout,section,aside,#paper{display:block;width:auto;height:auto;overflow:visible;border:none;padding:0;container-type:normal}
  h1{display:block;text-align:center;font-size:22pt;margin-bottom:5mm}
- #board{--size:var(--print);width:max-content;margin:1px auto 6mm}
+ #board{--fit:var(--print);width:max-content;margin:1px auto 6mm}
  .cell{outline:1px solid black}
  aside{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
  .group+.group{margin:0;border:0;padding:0}
@@ -102,4 +102,62 @@ p{line-height:1.5}
  h3 .arrow{height:18px}
  .clue{font-size:10pt;line-height:1.2;padding:1mm 0;gap:4px;font-weight:400;break-inside:avoid}
  .clue b{min-width:18px}
+}
+
+#board{--size:var(--fit);gap:1px}
+@supports (width:round(down,2.5px,1px)){
+ #board{--size:round(down,calc(var(--fit) - 1px),1px)}
+}
+#settings,.setup main,.setup #print,.setup .new,.setup #dock,body:not(.playing) #settings button[type=button]{display:none}
+@media screen{
+ :root{--stock:#f7f5ea;--green:#00573d;--line:#c6cbbd;background:var(--stock);color:#172f26}
+ header{background:none;border:none}
+ nav{border-bottom:4px double var(--green);height:80px}
+ h1{font-family:Georgia,serif;font-size:36px;letter-spacing:-2px}
+ h1 svg{width:46px}
+ button,select,.primary{border-radius:3px}
+ .setup #settings{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%;width:min(950px,90%);margin:auto;min-height:calc(95svh - 80px);padding:48px 0}
+ .art{width:88%;height:auto;color:var(--green);stroke:none;overflow:visible}
+ .cover h2{font:bold clamp(64px,7.7vw,104px)/.92 Georgia,serif;letter-spacing:-.066em;margin-top:20px}
+ em{color:var(--green)}
+ form{border-top:3px solid;padding-top:18px}
+ form h2{font:bold 32px Georgia,serif;letter-spacing:-1px}
+ label{font-size:15px;margin-top:26px}
+ select{background:transparent;border-color:#8c9b90;font-size:16px}
+ output{font:bold 22px Georgia,serif;line-height:16px;color:var(--green)}
+ form .primary{flex:1;font-size:17px;padding:16px}
+ form footer{margin-top:30px}
+ section,aside{box-shadow:none;background:none;border-radius:0;border:0;border-top:2px solid}
+ #paper{background:none}
+ .tools{padding:8px 0}
+ aside{padding:12px 0}
+ h3{font:bold italic 24px Georgia,serif;letter-spacing:-.7px;text-transform:none}
+ h3 .arrow{background:none}
+ .clue{font-family:Georgia,serif;font-size:17px;padding:10px 6px}
+ .clue b{font-family:Arial,sans-serif;font-size:14px}
+ .selected,.selected:hover{background:#d4e8d8}
+ .letter{font-family:Arial,sans-serif}
+ .cell.current{background:var(--green)}
+ .cell.lit{background:#c1e5ce}
+ small{font-weight:600}
+ .current small{color:white}
+}
+@media screen and (max-width:800px){
+ nav{height:62px}
+ h1{font-size:26px}
+ h1 svg{width:32px}
+ .setup #help span{display:block}
+ .setup #settings{display:block;width:min(450px,90%);padding:32px 0}
+ .cover{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+ .cover h2{font-size:min(11vw,58px);margin:0}
+ .art{order:1;width:41%}
+ form h2{font-size:26px}
+ label{margin-top:20px}
+ .tools{padding:4px 0}
+ .clue{font-size:16px}
+ .new{padding:10px 8px}
+}
+@media screen and (max-width:360px){
+ .new b{display:none}
+ h1{font-size:23px}
 }

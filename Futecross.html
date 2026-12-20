@@ -39,8 +39,8 @@ progress::-webkit-progress-value{background:var(--green)}
 progress::-moz-progress-bar{background:var(--green)}
 #score{font-size:14px;color:#506355}
 #paper{flex:1;display:grid;place-items:center;container-type:size;background:radial-gradient(#dce6df .8px,transparent 1px) center/16px 16px #fafcfb}
-#board{--size:min(45px,calc((100cqw - 44px)/max(14,var(--w))),calc((100cqh - 38px)/max(14,var(--h))));display:grid;grid-template-columns:repeat(var(--w),var(--size));grid-template-rows:repeat(var(--h),var(--size));font-size:var(--size);isolation:isolate}
-.cell{background:white;box-shadow:0 0 0 1px #34473e;position:relative;cursor:pointer;display:grid;place-items:center}
+#board{--fit:min(45px,calc((100cqw - 44px)/max(14,var(--w))),calc((100cqh - 38px)/max(14,var(--h))));display:grid;grid-template-columns:repeat(var(--w),var(--size));grid-template-rows:repeat(var(--h),var(--size));font-size:var(--size);isolation:isolate}
+.cell{background:white;outline:1px solid #34473e;outline-offset:0;min-width:0;min-height:0;position:relative;cursor:pointer;display:grid;place-items:center}
 .cell.lit{background:#bdeed6}
 .cell.current{background:#079761;color:white}
 @media(hover:hover){.cell:hover:not(.current){background:#ddf7ea}}
@@ -83,7 +83,7 @@ p{line-height:1.5}
  .tools{padding:6px 10px;gap:10px}
  progress{width:65px}
  #paper{height:min(98vw,64dvh);flex:none}
- #board{--size:min(42px,calc((100cqw - 12px)/max(12,var(--w))),calc((100cqh - 12px)/var(--h)))}
+ #board{--fit:min(42px,calc((100cqw - 12px)/max(12,var(--w))),calc((100cqh - 12px)/var(--h)))}
  section,aside{border-radius:13px}
  aside{margin:16px 0 140px;padding:14px 9px}
  #dock{display:flex;position:fixed;bottom:calc(var(--bottom,0px) + max(10px,env(safe-area-inset-bottom)));width:94%;left:3%;background:white;border:1px solid #b8dfcb;box-shadow:0 4px 24px #112b2230;border-radius:14px;min-height:82px;z-index:2}
@@ -99,7 +99,7 @@ p{line-height:1.5}
  header button,.tools,#meta,#dock,dialog,.entry,.filled:after,h1 svg{display:none!important}
  nav,main,.layout,section,aside,#paper{display:block;width:auto;height:auto;overflow:visible;border:none;padding:0;container-type:normal}
  h1{display:block;text-align:center;font-size:22pt;margin-bottom:5mm}
- #board{--size:var(--print);width:max-content;margin:1px auto 6mm}
+ #board{--fit:var(--print);width:max-content;margin:1px auto 6mm}
  .cell{outline:1px solid black}
  aside{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
  .group+.group{margin:0;border:0;padding:0}
@@ -108,7 +108,66 @@ p{line-height:1.5}
  .clue{font-size:10pt;line-height:1.2;padding:1mm 0;gap:4px;font-weight:400;break-inside:avoid}
  .clue b{min-width:18px}
 }
+
+#board{--size:var(--fit);gap:1px}
+@supports (width:round(down,2.5px,1px)){
+ #board{--size:round(down,calc(var(--fit) - 1px),1px)}
+}
+#settings,.setup main,.setup #print,.setup .new,.setup #dock,body:not(.playing) #settings button[type=button]{display:none}
+@media screen{
+ :root{--stock:#f7f5ea;--green:#00573d;--line:#c6cbbd;background:var(--stock);color:#172f26}
+ header{background:none;border:none}
+ nav{border-bottom:4px double var(--green);height:80px}
+ h1{font-family:Georgia,serif;font-size:36px;letter-spacing:-2px}
+ h1 svg{width:46px}
+ button,select,.primary{border-radius:3px}
+ .setup #settings{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%;width:min(950px,90%);margin:auto;min-height:calc(95svh - 80px);padding:48px 0}
+ .art{width:88%;height:auto;color:var(--green);stroke:none;overflow:visible}
+ .cover h2{font:bold clamp(64px,7.7vw,104px)/.92 Georgia,serif;letter-spacing:-.066em;margin-top:20px}
+ em{color:var(--green)}
+ form{border-top:3px solid;padding-top:18px}
+ form h2{font:bold 32px Georgia,serif;letter-spacing:-1px}
+ label{font-size:15px;margin-top:26px}
+ select{background:transparent;border-color:#8c9b90;font-size:16px}
+ output{font:bold 22px Georgia,serif;line-height:16px;color:var(--green)}
+ form .primary{flex:1;font-size:17px;padding:16px}
+ form footer{margin-top:30px}
+ section,aside{box-shadow:none;background:none;border-radius:0;border:0;border-top:2px solid}
+ #paper{background:none}
+ .tools{padding:8px 0}
+ aside{padding:12px 0}
+ h3{font:bold italic 24px Georgia,serif;letter-spacing:-.7px;text-transform:none}
+ h3 .arrow{background:none}
+ .clue{font-family:Georgia,serif;font-size:17px;padding:10px 6px}
+ .clue b{font-family:Arial,sans-serif;font-size:14px}
+ .selected,.selected:hover{background:#d4e8d8}
+ .letter{font-family:Arial,sans-serif}
+ .cell.current{background:var(--green)}
+ .cell.lit{background:#c1e5ce}
+ small{font-weight:600}
+ .current small{color:white}
+}
+@media screen and (max-width:800px){
+ nav{height:62px}
+ h1{font-size:26px}
+ h1 svg{width:32px}
+ .setup #help span{display:block}
+ .setup #settings{display:block;width:min(450px,90%);padding:32px 0}
+ .cover{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+ .cover h2{font-size:min(11vw,58px);margin:0}
+ .art{order:1;width:41%}
+ form h2{font-size:26px}
+ label{margin-top:20px}
+ .tools{padding:4px 0}
+ .clue{font-size:16px}
+ .new{padding:10px 8px}
+}
+@media screen and (max-width:360px){
+ .new b{display:none}
+ h1{font-size:23px}
+}
 </style>
+<body class="setup">
 <header><nav>
 <h1><svg viewBox="0 0 56 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h7M2 21h9M6 30h8"/><circle cx="34" cy="21" r="18"/><path d="M34 14V8M41 19l7-2M38 27l4 7M30 27l-5 7M27 19l-7-2" stroke-width="2"/></g><path fill="currentColor" d="M34 13l8 6-3 9H29l-3-9zM26 5l8 5 8-5-8-2zM17 21l6-4-1-9zm34 0-6-4 1-9zM21 33l7-2 3 8zm26 0-7-2-3 8z"/></svg>Fute<span>cross</span></h1>
 <button id="help" aria-label="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v-.2"/></svg><span>Como jogar</span></button>
@@ -127,14 +186,41 @@ p{line-height:1.5}
 <aside></aside>
 </div></main>
 <div id="dock"><button aria-label="Pista anterior">‹</button><button id="active"></button><button aria-label="Próxima pista">›</button></div>
-<dialog id="settings"><form>
+<div id="settings">
+<div class="cover">
+<svg class="art" viewBox="0 0 380 202" aria-hidden="true">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1.1" fill="currentColor"/></pattern>
+<pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path stroke="currentColor" stroke-width="2" d="M1 0v5"/></pattern>
+</defs>
+<g transform="translate(16 54) rotate(-9)" stroke="currentColor" stroke-width="2">
+<path fill="url(#dots)" d="M40 0h40v40H40zM120 40h40v40h-40zM80 80h40v40H80z"/>
+<path fill="none" d="M0 40h200v40H0zM40 40v40m40-40v40m40-40v40m40-40v40M120 40V0h40v40M40 80v40h40V80"/>
+<path fill="currentColor" d="M0 40h40v40H0zM120 0h40v40h-40z"/>
+</g>
+<g stroke="currentColor" fill="none" stroke-linecap="round">
+<path stroke-width="3" d="M61 30L163 14M25 36l24-4M16 193l176-28M116 193l87-13M324 34l19-16M342 58l32-9M347 83l18 2"/>
+<path d="M100 16l42-7M152 196l39-6M100 33l94-15"/>
+</g>
+<g transform="translate(245 96) rotate(14)" fill="currentColor" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round">
+<circle r="89" fill="var(--stock)" stroke-width="5"/>
+<path fill="url(#lines)" stroke="none" d="M-86 10Q14 136 86-23A89 89 0 0 1-86 10"/>
+<path fill="url(#dots)" stroke="none" d="M-85-18Q-60 37 28 29L-5 54Q-77 39-85-18"/>
+<path fill="none" d="M-6-32L-17-66M-38-7L-70-14M-25 24L-46 54M17 22L40 53M26-14L59-30M-70-14Q-62-48-17-66M-17-66Q23-67 59-30M59-30Q70 20 40 53M40 53Q0 72-46 54M-46 54Q-72 28-70-14"/>
+<path d="M-6-36L28-14L17 24L-24 28L-41-7Z M-41-77L-17-64L7-76L-2-88Q-26-87-41-77M-86-30L-69-16L-75 9L-87 15Q-92-5-86-30M57-31L65-58Q84-35 87-10L77-9Z M39 51L65 44L65 59Q53 74 30 82Z M-48 51L-21 73L-27 84Q-55 72-70 50Z"/>
+<path fill="none" stroke="var(--stock)" stroke-width="1.4" d="M-35-6l28-24m-25 28 20-17M-8-29l10 6"/>
+</g></svg>
+<h2>Cruzadas<br>de <em>futebol</em></h2>
+</div>
+<form>
 <h2>Nova partida</h2>
+
 <label>Categoria<select name="cat"><option value="">Todas as categorias</option></select></label>
 <label>Dificuldade<select name="diff"><option value="">Misturado</option><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option></select></label>
 <label>Quantidade de palavras <output>12</output><input type="range" name="qty" min="5" max="20" value="12"></label>
 <div class="range"><span>5</span><span>20</span></div>
-<p role="alert"></p><footer><button type="button">Cancelar</button><button class="primary">Começar partida</button></footer>
-</form></dialog>
+<p role="alert"></p><footer><button type="button">Cancelar</button><button class="primary" disabled>Jogar agora</button></footer>
+</form></div>
 <dialog id="info"><article></article><footer><button class="primary">Entendi</button></footer></dialog>
 <script type="module">const MAX_SPAN=18, DOWN=64
 const normalize=s=>s.normalize('NFD').toUpperCase().replace(/[^A-Z]/g,'')
@@ -240,13 +326,14 @@ function generate(entries,n,recent=[],budget=870){
 
 
 const $=s=>document.querySelector(s),make=(tag,cls='')=>Object.assign(document.createElement(tag),{className:cls})
-const form=$('form'),settings=$('#settings'),info=$('#info'),board=$('#board'),aside=$('aside')
+const form=$("form"),info=$('#info'),board=$('#board'),aside=$('aside')
 const {cat,diff,qty}=form.elements
 const input=make('input','entry')
 input.autocomplete='off'
 input.autocapitalize='characters'
 input.spellcheck=false
 input.setAttribute('aria-label','Digitar letra')
+let previousTyped
 let cells,words,word,key,won,seconds,recent=[],entries,ordered
 function message(html,label='Entendi',action=()=>{}){
  $('article').innerHTML=html
@@ -254,7 +341,7 @@ function message(html,label='Entendi',action=()=>{}){
  $('#info button').onclick=()=>{info.close();action()}
  info.showModal()
 }
-$('#help').onclick=()=>message('<h2>Como jogar</h2><p>Escolha uma pista ou toque em uma casa. Toque novamente no cruzamento para trocar a direção.</p><p>Digite uma letra por casa, sem espaços. Use as setas para navegar e Backspace para apagar.</p><p><b>(?),</b> indica a parte que falta no nome ou na expressão. A bolinha ao lado de uma pista indica que você preencheu a palavra, mesmo que haja erros.</p><p>Quando todas as letras estiverem corretas, você vence!</p>')
+$('#help').onclick=()=>message('<h2>Como jogar</h2><p>Escolha uma pista ou toque em uma casa. Toque novamente no cruzamento para trocar a direção.</p><p>O destaque pula letras já preenchidas. Para corrigir uma delas, toque diretamente na casa. Use as setas para navegar e Backspace para apagar.</p><p><b>(?),</b> indica a parte que falta no nome ou na expressão. A bolinha ao lado de uma pista indica que você preencheu a palavra, mesmo que haja erros.</p><p>Quando todas as letras estiverem corretas, você vence!</p>')
 $('#pause').onclick=()=>message('<h2>Partida pausada</h2>','Continuar',()=>select(word,key,true))
 $('#clear').onclick=()=>{
  message('<h2>Limpar a grade?</h2><p>Isso apagará todas as letras desta partida.</p>','Apagar letras',()=>{
@@ -267,13 +354,13 @@ $('#clear').onclick=()=>{
  info.addEventListener('close',()=>cancel.remove(),{once:true})
 }
 $('#print').onclick=()=>window.print()
-$('.new').onclick=()=>{ $('[role=alert]').textContent='';settings.showModal() }
-$('#settings button').onclick=()=>settings.close()
+$('.new').onclick=()=>{ $('[role=alert]').textContent='';document.body.classList.add('setup');window.scrollTo(0,0) }
+$('#settings button').onclick=()=>document.body.classList.remove('setup')
 qty.oninput=()=>$('output').value=qty.value
 function tick(){
  $('time').textContent=[Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':')
 }
-setInterval(()=>{if(words&&!won&&!document.hidden&&!$('dialog[open]')){seconds++;tick()}},1000)
+setInterval(()=>{if(words&&!won&&!document.body.classList.contains('setup')&&!document.hidden&&!$('dialog[open]')){seconds++;tick()}},1000)
 function arrow(d){
  const el=make('span',d===1?'arrow':'arrow down')
  el.innerHTML='<svg viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5"/></svg>'
@@ -282,7 +369,8 @@ function arrow(d){
 function start(){
  const pool=entries.filter(w=>(!cat.value||w.category===cat.value)&&(!diff.value||w.difficulty===diff.value))
  const p=generate(pool,+qty.value,recent)
- settings.close()
+ document.body.classList.remove('setup')
+ document.body.classList.add('playing')
  words=p.words.sort((a,b)=>a.start-b.start||a.step-b.step)
  recent=[...words.map(w=>w.answer),...recent].slice(0,65)
  try{localStorage.futecross=JSON.stringify(recent)}catch{}
@@ -317,7 +405,7 @@ function start(){
      c.badge.textContent=number
      c.el.append(c.badge)
     }
-    c.badge.append(arrow(w.step))
+
    }
   })
  }
@@ -331,14 +419,16 @@ function start(){
    const row=w.row=make('button','clue'),num=make('b')
    num.textContent=w.number
    row.append(num,w.clue)
-   row.onclick=()=>select(w,w.keys.find(k=>!cells.get(k).text.textContent),true)
+   row.onclick=()=>select(w,undefined,true)
    group.append(row)
   }
  }
  aside.scrollTop=0
  refresh();select(ordered[0])
 }
-function select(w,k=w.start,focus=false){
+function select(w,k,focus=false){
+ k??=w.keys.find(j=>!cells.get(j).text.textContent)??w.start
+ previousTyped=undefined
  word=w;key=k
  for(const v of words)v.row.classList.toggle('selected',v===w)
  for(const [j,c] of cells)c.el.className='cell'+(j===key?' current':c.list.includes(w)?' lit':'')
@@ -368,14 +458,16 @@ function refresh(){
 function enter(str){
  for(const ch of normalize(str)){
   cells.get(key).text.textContent=ch
-  const next=word.keys[word.keys.indexOf(key)+1]
+  const next=word.keys.slice(word.keys.indexOf(key)+1).find(j=>!cells.get(j).text.textContent)
   if(!next)break
+  const typed=key
   select(word,next,true)
+  previousTyped=typed
  }
  refresh()
 }
 function erase(){
- if(!cells.get(key).text.textContent&&key!==word.start)select(word,key-word.step,true)
+ if(!cells.get(key).text.textContent&&key!==word.start)select(word,previousTyped??key-word.step,true)
  cells.get(key).text.textContent='';refresh()
 }
 // Uma sentinela permite apagar mesmo em teclados virtuais que ignoram campos vazios.
@@ -384,7 +476,7 @@ input.onfocus=()=>input.setSelectionRange(1,1)
 input.onbeforeinput=e=>{if(e.inputType==='deleteContentBackward'){e.preventDefault();erase()}}
 input.oninput=e=>{if(e.isComposing)return;const s=input.value;input.value=' ';enter(s)}
 document.addEventListener('keydown',e=>{
- if(!word||$('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
+ if(document.body.classList.contains('setup')||!word||$('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
  const d={ArrowRight:1,ArrowLeft:-1,ArrowUp:-64,ArrowDown:64}[e.key]
  if(d){
   const v=cells.get(key).list.find(v=>v.step===Math.abs(d))
@@ -418,7 +510,14 @@ try{
   const label=name==='CLUBES BRASIL'?'Clubes brasileiros':name[0]+name.slice(1).toLowerCase()
   cat.add(new Option(label,name))
  }
- start()
+ $('form .primary').disabled=false
 }catch(err){message('<h2>Erro ao abrir a partida</h2>');$('article').append(err.message)}
+
+// Evita que o teclado se feche e desloque a pista antes de concluir o toque.
+for(const target of [aside,board,$('#dock')]){
+ target.addEventListener('mousedown',event=>{
+  if(document.activeElement===input)event.preventDefault()
+ })
+}
 </script>
 </html>

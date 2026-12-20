@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Futecross • Cruzadinhas de futebol</title>
 <link rel="stylesheet" href="style.css">
+<body class="setup">
 <header><nav>
 <h1><svg viewBox="0 0 56 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h7M2 21h9M6 30h8"/><circle cx="34" cy="21" r="18"/><path d="M34 14V8M41 19l7-2M38 27l4 7M30 27l-5 7M27 19l-7-2" stroke-width="2"/></g><path fill="currentColor" d="M34 13l8 6-3 9H29l-3-9zM26 5l8 5 8-5-8-2zM17 21l6-4-1-9zm34 0-6-4 1-9zM21 33l7-2 3 8zm26 0-7-2-3 8z"/></svg>Fute<span>cross</span></h1>
 <button id="help" aria-label="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v-.2"/></svg><span>Como jogar</span></button>
@@ -22,14 +23,41 @@
 <aside></aside>
 </div></main>
 <div id="dock"><button aria-label="Pista anterior">‹</button><button id="active"></button><button aria-label="Próxima pista">›</button></div>
-<dialog id="settings"><form>
+<div id="settings">
+<div class="cover">
+<svg class="art" viewBox="0 0 380 202" aria-hidden="true">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1.1" fill="currentColor"/></pattern>
+<pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path stroke="currentColor" stroke-width="2" d="M1 0v5"/></pattern>
+</defs>
+<g transform="translate(16 54) rotate(-9)" stroke="currentColor" stroke-width="2">
+<path fill="url(#dots)" d="M40 0h40v40H40zM120 40h40v40h-40zM80 80h40v40H80z"/>
+<path fill="none" d="M0 40h200v40H0zM40 40v40m40-40v40m40-40v40m40-40v40M120 40V0h40v40M40 80v40h40V80"/>
+<path fill="currentColor" d="M0 40h40v40H0zM120 0h40v40h-40z"/>
+</g>
+<g stroke="currentColor" fill="none" stroke-linecap="round">
+<path stroke-width="3" d="M61 30L163 14M25 36l24-4M16 193l176-28M116 193l87-13M324 34l19-16M342 58l32-9M347 83l18 2"/>
+<path d="M100 16l42-7M152 196l39-6M100 33l94-15"/>
+</g>
+<g transform="translate(245 96) rotate(14)" fill="currentColor" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round">
+<circle r="89" fill="var(--stock)" stroke-width="5"/>
+<path fill="url(#lines)" stroke="none" d="M-86 10Q14 136 86-23A89 89 0 0 1-86 10"/>
+<path fill="url(#dots)" stroke="none" d="M-85-18Q-60 37 28 29L-5 54Q-77 39-85-18"/>
+<path fill="none" d="M-6-32L-17-66M-38-7L-70-14M-25 24L-46 54M17 22L40 53M26-14L59-30M-70-14Q-62-48-17-66M-17-66Q23-67 59-30M59-30Q70 20 40 53M40 53Q0 72-46 54M-46 54Q-72 28-70-14"/>
+<path d="M-6-36L28-14L17 24L-24 28L-41-7Z M-41-77L-17-64L7-76L-2-88Q-26-87-41-77M-86-30L-69-16L-75 9L-87 15Q-92-5-86-30M57-31L65-58Q84-35 87-10L77-9Z M39 51L65 44L65 59Q53 74 30 82Z M-48 51L-21 73L-27 84Q-55 72-70 50Z"/>
+<path fill="none" stroke="var(--stock)" stroke-width="1.4" d="M-35-6l28-24m-25 28 20-17M-8-29l10 6"/>
+</g></svg>
+<h2>Cruzadas<br>de <em>futebol</em></h2>
+</div>
+<form>
 <h2>Nova partida</h2>
+
 <label>Categoria<select name="cat"><option value="">Todas as categorias</option></select></label>
 <label>Dificuldade<select name="diff"><option value="">Misturado</option><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option></select></label>
 <label>Quantidade de palavras <output>12</output><input type="range" name="qty" min="5" max="20" value="12"></label>
 <div class="range"><span>5</span><span>20</span></div>
-<p role="alert"></p><footer><button type="button">Cancelar</button><button class="primary">Começar partida</button></footer>
-</form></dialog>
+<p role="alert"></p><footer><button type="button">Cancelar</button><button class="primary" disabled>Jogar agora</button></footer>
+</form></div>
 <dialog id="info"><article></article><footer><button class="primary">Entendi</button></footer></dialog>
 <script type="module" src="app.mjs"></script>
 </html>
