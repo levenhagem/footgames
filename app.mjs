@@ -132,9 +132,21 @@ function refresh(){
 }
 function enter(str){
  for(const ch of normalize(str)){
+  const wasEmpty=!cells.get(key).text.textContent
   cells.get(key).text.textContent=ch
   const next=word.keys.slice(word.keys.indexOf(key)+1).find(j=>!cells.get(j).text.textContent)
-  if(!next)break
+  if(!next){
+   const remaining=word.keys.find(j=>!cells.get(j).text.textContent)
+   if(remaining!==undefined){
+    select(word,remaining,true)
+   }else if(wasEmpty){
+    const index=ordered.indexOf(word)
+    const following=ordered.slice(index+1).concat(ordered.slice(0,index))
+    const pending=following.find(w=>w.keys.some(j=>!cells.get(j).text.textContent))
+    if(pending)select(pending,undefined,true)
+   }
+   break
+  }
   const typed=key
   select(word,next,true)
   previousTyped=typed

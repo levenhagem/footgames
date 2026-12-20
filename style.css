@@ -1,5 +1,6 @@
+@font-face{font-family:Urbanist;src:url('fonts/urbanist.woff2') format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-:root{--green:#08794e;--line:#dfe5e1;--mint:#cef2df;color:#192d25;background:#f6f8f6;font:16px Arial,sans-serif;accent-color:var(--green)}
+:root{--green:#08794e;--line:#dfe5e1;--mint:#cef2df;color:#192d25;background:#f6f8f6;font:16px Urbanist,Arial,sans-serif;accent-color:var(--green)}
 body,h1,h2,h3{margin:0}
 button,select,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;border-radius:9px;padding:11px 14px}
@@ -9,12 +10,12 @@ header{background:white;border-bottom:1px solid var(--line)}
 nav,main{width:min(1140px,94%);margin:auto}
 nav,#meta,.tools,#clock,footer,.range{display:flex;align-items:center}
 nav{height:82px;gap:10px}
-h1{display:flex;align-items:center;margin-right:auto;letter-spacing:-1.9px;font-size:32px;font-style:italic;font-weight:1000;-webkit-text-stroke:.6px}
+h1{display:flex;align-items:center;margin-right:auto;letter-spacing:-1.9px;font-size:32px;font-style:italic;font-weight:900;-webkit-text-stroke:.6px}
 h1 span,h1 svg,#meta svg,#clock svg{color:var(--green)}
 h1 svg{width:54px;height:42px;margin-right:7px;stroke:none}
 .primary{background:var(--green);color:white;padding:14px 21px}
 .primary:hover{background:#05643f}
-.primary b{font:22px/16px Arial}
+.primary b{font:22px/16px Urbanist,Arial,sans-serif}
 .new{margin-left:12px}
 #meta{height:74px;gap:13px;color:#596960;font-size:14px}
 #meta strong{color:#243d31}
@@ -113,30 +114,30 @@ p{line-height:1.5}
  :root{--stock:#f7f5ea;--green:#00573d;--line:#c6cbbd;background:var(--stock);color:#172f26}
  header{background:none;border:none}
  nav{border-bottom:4px double var(--green);height:80px}
- h1{font-family:Georgia,serif;font-size:36px;letter-spacing:-2px}
+ h1{font-family:Urbanist,Arial,sans-serif;font-size:36px;letter-spacing:-2px}
  h1 svg{width:46px}
  button,select,.primary{border-radius:3px}
  .setup #settings{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%;width:min(950px,90%);margin:auto;min-height:calc(95svh - 80px);padding:48px 0}
  .art{width:88%;height:auto;color:var(--green);stroke:none;overflow:visible}
- .cover h2{font:bold clamp(64px,7.7vw,104px)/.92 Georgia,serif;letter-spacing:-.066em;margin-top:20px}
+ .cover h2{font:bold clamp(64px,7.7vw,104px)/.92 Urbanist,Arial,sans-serif;letter-spacing:-.066em;margin-top:20px}
  em{color:var(--green)}
  form{border-top:3px solid;padding-top:18px}
- form h2{font:bold 32px Georgia,serif;letter-spacing:-1px}
+ form h2{font:bold 32px Urbanist,Arial,sans-serif;letter-spacing:-1px}
  label{font-size:15px;margin-top:26px}
  select{background:transparent;border-color:#8c9b90;font-size:16px}
- output{font:bold 22px Georgia,serif;line-height:16px;color:var(--green)}
+ output{font:bold 22px Urbanist,Arial,sans-serif;line-height:16px;color:var(--green)}
  form .primary{flex:1;font-size:17px;padding:16px}
  form footer{margin-top:30px}
  section,aside{box-shadow:none;background:none;border-radius:0;border:0;border-top:2px solid}
  #paper{background:none}
  .tools{padding:8px 0}
  aside{padding:12px 0}
- h3{font:bold italic 24px Georgia,serif;letter-spacing:-.7px;text-transform:none}
+ h3{font:bold italic 24px Urbanist,Arial,sans-serif;letter-spacing:-.7px;text-transform:none}
  h3 .arrow{background:none}
- .clue{font-family:Georgia,serif;font-size:17px;padding:10px 6px}
- .clue b{font-family:Arial,sans-serif;font-size:14px}
+ .clue{font-family:Urbanist,Arial,sans-serif;font-size:17px;padding:10px 6px}
+ .clue b{font-family:Urbanist,Arial,sans-serif;font-size:14px}
  .selected,.selected:hover{background:#d4e8d8}
- .letter{font-family:Arial,sans-serif}
+ .letter{font-family:Urbanist,Arial,sans-serif}
  .cell.current{background:var(--green)}
  .cell.lit{background:#c1e5ce}
  small{font-weight:600}

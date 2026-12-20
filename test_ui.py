@@ -16,6 +16,7 @@ with sync_playwright() as pw:
   p.set_viewport_size({'width':width,'height':850})
   sizes=p.locator('.cell').evaluate_all('els=>els.map(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height])')
   assert len({v for pair in sizes for v in pair})==1
+ assert p.evaluate("async()=> (await document.fonts.load('700 16px Urbanist')).length>0")
  p.screenshot(path='/tmp/game.png')
  p.keyboard.press('a')
  assert p.locator('.letter').all_text_contents().count('A')==1
@@ -23,8 +24,9 @@ with sync_playwright() as pw:
  assert not any(p.locator('.letter').all_text_contents())
  for i in range(12):
   r=p.locator('.clue').nth(i)
+  if r.evaluate("e=>e.classList.contains('filled')"):continue
+  assert r.evaluate("e=>e.classList.contains('selected')")
   a=db[r.evaluate('e=>e.lastChild.textContent')]
-  r.click()
   while not r.evaluate("e=>e.classList.contains('filled')"):
    n=int(p.locator('.entry').get_attribute('aria-label').split('letra ')[-1])
    p.keyboard.type(a[n-1])
