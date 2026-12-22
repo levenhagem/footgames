@@ -50,13 +50,38 @@ button,select,.primary{border-radius:9px}
 header .primary{ text-transform:none }
 section,aside,dialog,#dock{background:white;border-radius:15px;border-color:transparent;box-shadow:0 2px 6px #10251c0d}
 #paper{background:#f7faf8}
-.tools{background:white}
+.tools{background:white;padding:8px 16px;gap:12px}
+.layout aside{padding:16px 12px}
+.layout .clue{padding:10px}
+.layout section,.layout aside{border-top:0}
+#meta{height:66px}
+body.playing main{padding-bottom:24px}
+#score{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;color:#225540}
+#segments{display:flex;gap:3px;flex:0 1 42%;max-width:245px;min-width:0;justify-content:flex-end}
+#segments span{height:7px;flex:1;max-width:28px;border-radius:4px;background:#dce9e2}
+#segments .done{background:#08794e}
+.tools progress:has(+ #segments){position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+@media(max-width:800px){
+ .tools{gap:7px;padding:6px 10px}
+ .layout aside{padding:12px 8px}
+ .layout .clue{padding:9px 7px}
+ #clock{gap:3px}
+ #segments{gap:2px;flex-basis:38%}
+ #score{font-size:12px}
+ #meta{height:56px}
+}
+@media(max-width:440px){
+ #segments{display:grid;grid-template-columns:repeat(var(--columns),1fr);flex:auto}
+ #segments span{height:6px;max-width:none}
+ .tools{padding:6px 8px}
+}
 
 h3{font-size:18px;line-height:29px;letter-spacing:.3px}
 .clue{border-radius:8px}
-.selected,.selected:hover{background:#c6efda;color:#054c37}
-.cell.lit{background:#c6efda}
-.cell.current{background:#08794e}
+.selected,.selected:hover{background:#e1f6eb;color:#054c37}
+.cell.lit,.cell.lit:hover:not(.current){background:#dff6e9}
+.cell.current{background:#65d5a0;color:#073c2a}
+.cell.current small,.cell.current .arrow{color:#073c2a}
 @media(max-width:800px){.cover h2{font-weight:900}header .new{white-space:nowrap}}
 </style>
 <body class="setup">
@@ -134,5 +159,5 @@ fold.onclick=()=>{
  try{localStorage.setItem('foto.compact',String(+on))}catch{}
 }
 </script>
-<script type="module" src="app.mjs"></script>
+<script type="module" src="app.mjs?v=segments1"></script>
 </html>
