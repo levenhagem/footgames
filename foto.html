@@ -114,6 +114,15 @@ body #games strong{font-size:18px;display:flex;align-items:center;letter-spacing
 .instant figure img{transition:none}
 @media(prefers-reduced-motion:reduce){.won strong{animation:none}figure img{transition:none}}
 #notice{overflow-wrap:anywhere;white-space:pre-line}
+section>#portrait{position:relative;padding:0;container-type:inline-size}
+#portrait figure img{max-width:60%;object-fit:contain;object-position:bottom}
+#known{position:absolute;inset:0;pointer-events:none}
+#known>div{position:absolute;top:12%;width:20%;display:grid;justify-items:center;gap:10px;font-size:clamp(16px,4cqw,21px);font-weight:900;color:#142e24}
+#known .left{left:6%}
+#known .right{right:6%}
+#known svg{display:block;width:clamp(32px,9cqw,42px);height:auto}
+#known .flag{aspect-ratio:3/2;border-radius:4px;overflow:hidden;box-shadow:0 1px 4px #0002}
+#known small{display:block;font-size:10px;letter-spacing:.4px}
 </style>
 <link rel="stylesheet" href="menu.css">
 <body>
@@ -126,7 +135,8 @@ body #games strong{font-size:18px;display:flex;align-items:center;letter-spacing
 <small>Brasileirão • Série A</small>
 <h1>Quem Tá <em>na Foto?</em></h1>
 <section>
-<figure></figure>
+<div id="portrait"><figure></figure>
+<div id="known" role="status" aria-label="Pistas acertadas" aria-atomic="true"></div></div>
 <div>
 <div id="result" role="status">Carregando foto…</div>
 <button id="share" hidden>Compartilhar</button><button id="next" hidden>Jogar de novo</button>
@@ -258,6 +268,7 @@ async function start(){
  $('#history').replaceChildren()
  $('figure').replaceChildren()
  used.clear()
+ $('#known').replaceChildren()
  const pool=players.filter(p=>p!==target)
  const end=Date.now()+16000
  while(pool.length && Date.now()<end){
@@ -312,6 +323,13 @@ function flag(country){
 function arrow(up){
  return '<span class="rail"><svg role="img" aria-label="'+(up?'Maior':'Menor')+'" viewBox="0 0 16 28"><path transform="rotate('+(up?0:180)+' 8 14)" d="M2 17l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 }
+function showKnown(){
+ const [club,country,pos,age,number]=target.stats
+ const hits=target.stats.map((v,i)=>[...used].some(p=>p.stats[i]===v))
+ const left=[hits[2]?'<div aria-label="Posição '+pos+'">'+pos+'</div>':'',hits[1]?flag(country):'',hits[0]?shirt(club):''].join('')
+ const right=[hits[3]?'<div><small>Idade</small>'+age+'</div>':'',hits[4]?'<div><small>Camisa</small>'+number+'</div>':''].join('')
+ $('#known').innerHTML='<div class="left">'+left+'</div><div class="right">'+right+'</div>'
+}
 async function guess(p){
  if(play.hidden||q.disabled||used.has(p))return
  q.disabled=true
@@ -331,6 +349,7 @@ async function guess(p){
  q.disabled=false
  const win=p===target
  if(win||used.size===8){
+  $('#known').replaceChildren()
   photo.style.filter='none'
   photo.alt=target.name
   play.hidden=true
@@ -338,6 +357,7 @@ async function guess(p){
   next.textContent='Jogar de novo'
   result.hidden=next.hidden=false
  }else{
+  showKnown()
   photo.style.filter='blur('+[29,26,23,20,17,14,10,6][used.size]+'px)'
   progress()
  }
