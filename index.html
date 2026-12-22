@@ -85,9 +85,31 @@ form h2{font-style:italic;letter-spacing:-.8px}
 #meta strong{font-weight:800}
 #games a{border-radius:6px}
 .selected,.selected:hover{background:#e1f6eb;color:#054c37}
-.cell.lit,.cell.lit:hover:not(.current){background:#dff6e9}
-.cell.current{background:#65d5a0;color:#073c2a}
-.cell.current small,.cell.current .arrow{color:#073c2a}
+#board .cell:is(.lit,.current){background:#dff6e9;color:#142e24}
+#board .cell:is(.lit,.current) small{color:inherit}
+#board .cell:is(.lit,.current) .arrow{color:#08794e}
+#theme{white-space:nowrap}
+#theme svg{width:20px;height:20px}
+@media(max-width:950px){#theme span{display:none}}
+@media(max-width:400px){header nav{gap:0}header nav button:not(.new){padding:5px}header h1 svg{width:24px}}
+@media(max-width:350px){header h1 svg{display:none}}
+html:not(.classic){--panel:#032f25;--rule:#ffffff25}
+html:not(.classic) :is(.layout section,.layout aside,#paper,.tools,#dock,dialog,form){background:var(--panel);color:#f1fff7;--line:var(--rule);--green:#95e9bd}
+html:not(.classic) form{box-shadow:0 0 0 min(2.8vw,22px) var(--panel)}
+html:not(.classic) :is(form select,dialog select){background:#124b3c;color:white;border-color:#508373;color-scheme:dark}
+html:not(.classic) :is(form,dialog) .primary{background:#bff8d4;color:#053526}
+html:not(.classic) form [role=alert]{color:#ffbfaa}
+html:not(.classic) :is(#dock #active,#score,.tools button,#pause svg){color:#e3f8ed}
+html:not(.classic) :is(.layout,#dock,form,dialog) button:not(.primary):not(.selected):hover{background:#164f40}
+html:not(.classic) .layout .selected{background:#dff6e9;color:#103e2e}
+html:not(.classic) .selected b{color:#09643f}
+html:not(.classic) #segments span{background:#386054}
+html:not(.classic) #segments .done{background:#57df9e}
+html:not(.classic) .filled:after{background:#52bf8b}
+html:not(.classic) .selected.filled:after{background:#08794e}
+html:not(.classic) #board .cell:not(.current):not(.lit){background:#104738;outline-color:#82ab9c;color:white}
+html:not(.classic) #board .cell:is(.current,.lit){outline-color:#82ab9c}
+html:not(.classic) #board .cell:not(.lit):not(.current):hover{background:#215b49}
 @media(max-width:800px){.cover h2{font-weight:900}header .new{white-space:nowrap}}
 </style>
 <body class="setup">
@@ -98,6 +120,7 @@ form h2{font-style:italic;letter-spacing:-.8px}
 </nav>
 <header><nav>
 <h1><svg viewBox="0 0 56 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h7M2 21h9M6 30h8"/><circle cx="34" cy="21" r="18"/><path d="M34 14V8M41 19l7-2M38 27l4 7M30 27l-5 7M27 19l-7-2" stroke-width="2"/></g><path fill="currentColor" d="M34 13l8 6-3 9H29l-3-9zM26 5l8 5 8-5-8-2zM17 21l6-4-1-9zm34 0-6-4 1-9zM21 33l7-2 3 8zm26 0-7-2-3 8z"/></svg>Fute<span>cross</span></h1>
+<button id="theme" type="button" aria-label="Usar tema branco"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg><span>Tema branco</span></button>
 <button id="help" aria-label="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v-.2"/></svg><span>Como jogar</span></button>
 <button id="print" aria-label="Imprimir"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg><span>Imprimir</span></button>
 <button class="primary new"><b>＋</b> Nova partida</button>
@@ -151,6 +174,20 @@ form h2{font-style:italic;letter-spacing:-.8px}
 </form></div>
 <dialog id="info"><article></article><footer><button class="primary">Entendi</button></footer></dialog>
 <script type="module">
+const theme=document.querySelector('#theme')
+function setTheme(classic){
+ document.documentElement.classList.toggle('classic',classic)
+ const name=classic?'Tema verde':'Tema branco'
+ theme.querySelector('span').textContent=name
+ theme.title=name
+ theme.setAttribute('aria-label',name)
+}
+try{setTheme(localStorage.getItem('futecross.theme')==='white')}catch{setTheme(false)}
+theme.onclick=()=>{
+ const classic=!document.documentElement.classList.contains('classic')
+ setTheme(classic)
+ try{localStorage.setItem('futecross.theme',classic?'white':'green')}catch{}
+}
 const menu=document.querySelector('#games'),fold=document.querySelector('#fold')
 function collapse(on){
  menu.classList.toggle('compact',on)
