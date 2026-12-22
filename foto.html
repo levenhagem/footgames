@@ -30,7 +30,7 @@ input{width:100%;height:54px;border:2px solid #bac4c0;border-radius:5px;padding:
 input:focus{outline:none;border-color:#171b19}
 #list{position:absolute;top:100%;left:0;width:100%;max-height:min(320px,46dvh);overflow:auto;padding:0;border-radius:0 0 6px 6px;scrollbar-color:#848b90 white;z-index:2}
 #list:empty{display:none}
-#list button div{display:grid;gap:2px;font-size:14px;line-height:1.12;font-weight:900;color:#1b2526}
+#list button div{display:grid;gap:2px;font-size:14px;line-height:1.12;font-weight:900;color:#111}
 #list button b{display:grid;place-items:center;background:#899cb0;color:white;font-size:11px;font-weight:850;border-radius:4px;min-width:29px;height:27px;text-shadow:0 1px 2px #0005}
 #list button{min-height:49px;padding:8px 19px;border-radius:0;align-items:center;display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px}
 #list button:hover,#list button:focus{background:#c6efda;color:#064c34;outline-offset:-2px}
@@ -195,7 +195,7 @@ footer{font-weight:500;text-transform:none;color:#c4e5d5}
 [data-team="Internacional"] .value{background:#df0929;--edge:#92001d}
 [data-team="São Paulo"] .value{background:linear-gradient(white 29%,#df1424 29% 48%,white 48% 52%,#141414 52% 71%,white 71%)}
 .grid u[data-team="Red Bull Bragantino"] .value{background:#f7f7f7;color:#c60720;--edge:white}
-#list button small{color:#506457;font-size:11px;letter-spacing:.4px}
+#list button small{color:#697179;font-size:11px;font-weight:500;letter-spacing:.3px}
 </style>
 <link rel="stylesheet" href="menu.css">
 <body>
@@ -229,8 +229,8 @@ import roster from './elencos-2026.mjs'
 const $=s=>document.querySelector(s)
 const q=$('#q'),list=$('#list'),next=$('#next'),play=$('#play'),result=$('#result')
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
-const players=roster.map(([name,club,country,pos,shirt,birth,id])=>({
- name,id,stats:[club,country,pos,+today.slice(0,4)-birth.slice(0,4)-(today.slice(5)<birth.slice(5)),shirt]
+const players=roster.map(([name,club,country,pos,shirt,birth,id,alias=""])=>({
+ name,id,alias,stats:[club,country,pos,+today.slice(0,4)-birth.slice(0,4)-(today.slice(5)<birth.slice(5)),shirt]
 }))
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const share=$('#share'),notice=$('#notice'),fold=$('#fold'),motion=$('#motion')
@@ -451,22 +451,22 @@ async function guess(p){
   progress()
  }
 }
-const duplicates=new Map()
-for(const p of players){
- const key=clean(p.name)
- duplicates.set(key,(duplicates.get(key)||0)+1)
-}
+const rank=(name,term)=>name===term?0:name.startsWith(term)?1:name.includes(term)?2:3
 function suggest(){
  list.replaceChildren()
  const term=clean(q.value.trim())
  if((term.match(/[a-z]/g)||[]).length<2)return
- const matches=players.filter(p=>!used.has(p)&&clean(p.name).includes(term))
- matches.sort((a,b)=>Number(clean(b.name).startsWith(term))-Number(clean(a.name).startsWith(term)))
+ const matches=players.filter(p=>!used.has(p)).map(p=>({
+  p,score:Math.min(rank(clean(p.name),term),rank(clean(p.alias),term))
+ })).filter(m=>m.score<3).sort((a,b)=>a.score-b.score||a.p.name.localeCompare(b.p.name,'pt-BR')).slice(0,6)
  list.scrollTop=0
- for(const p of matches){
+ for(const {p} of matches){
   const btn=document.createElement('button')
-  const detail=duplicates.get(clean(p.name))>1?'<small>'+p.stats[3]+' anos'+(p.stats[4]?' · Nº '+p.stats[4]:'')+'</small>':''
-  btn.innerHTML='<div>'+p.name+detail+'</div><b>'+p.stats[2]+'</b>'
+  const label=document.createElement('div'),club=document.createElement('small'),pos=document.createElement('b')
+  club.textContent=p.stats[0]
+  pos.textContent=p.stats[2]
+  label.append(p.name,club)
+  btn.append(label,pos)
   btn.onclick=()=>guess(p)
   list.append(btn)
  }
