@@ -45,7 +45,7 @@ u{display:flex;justify-content:center;align-items:center;background:#91a1b8;font
 body #games{background:#032d23;border-color:#ffffff20}
 body #games :is(strong,em,a){color:white}
 body #games a:hover{background:#104b39}
-body #games a[aria-current]{background:#126346;color:white;box-shadow:inset 3px 0 #43da8b}
+body #games a[aria-current]{background:#126346;color:white}
 main>small,h1,footer,footer a{color:white}
 h1 em{color:#caffd8}
 footer a{text-decoration:underline}
@@ -64,7 +64,7 @@ u .flag{width:42px;aspect-ratio:3/2;overflow:hidden;border-radius:5px;box-shadow
 u:has(.rail){display:grid;grid-template-columns:minmax(0,1fr) 28%}
 .value{display:grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums;text-decoration:none}
 @supports (text-box:trim-both cap alphabetic){.value{display:block;text-box:trim-both cap alphabetic;text-align:center}}
-.rail{height:100%;display:grid;place-items:center;background:#8395ae;border-left:1px solid #ffffff63;color:white}
+.rail{height:100%;display:grid;place-items:center;background:#8395ae;color:white}
 .rail svg{width:15px}
 @keyframes slide{from{transform:translateY(-102%);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:420px){h1{font-size:8vw}u{height:48px}#games a{font-size:12px}input{padding-inline:9px}}
@@ -76,12 +76,10 @@ u:has(.rail){display:grid;grid-template-columns:minmax(0,1fr) 28%}
 .grid u[data-team] .value{display:grid;place-items:center;text-box:normal;height:100%;width:100%;color:white;font-weight:900;font-size:clamp(18px,4vw,24px);-webkit-text-stroke:2.5px var(--edge,#141619);paint-order:stroke fill;text-shadow:0 1px 2px #0008}
 [data-team="Fluminense"] .value{background:repeating-linear-gradient(90deg,#841234 0 21%,white 21% 25%,#005941 25% 46%,white 46% 50%);--edge:#720b30}
 [data-team="Flamengo"] .value{background:linear-gradient(#151517 20%,#db0d1a 20% 40%,#151517 40% 60%,#db0d1a 60% 80%,#151517 80%)}
-.grid u[data-team="Vasco"] .value{background:linear-gradient(132deg,#17171a 37%,white 37% 63%,#17171a 63%);color:#ed142b;--edge:white}
+.grid u[data-team="Vasco"] .value{background:linear-gradient(132deg,#17171a calc(34% - .55px),white calc(34% + .55px) calc(66% - .55px),#17171a calc(66% + .55px));color:#db0922;text-shadow:none;-webkit-text-stroke:0;font-weight:900}
 [data-team="Palmeiras"] .value{background:#00643e;--edge:#003221}
-.grid u[data-team="Santos"] .value{background:white;color:#161616;--edge:white;box-shadow:inset 0 0 0 1px #bac4c0;border-radius:8px}
+.grid u[data-team="Santos"] .value{background:white;color:#161616;--edge:white;border-radius:8px}
 .grid u[data-team="Corinthians"] .value{background:linear-gradient(90deg,#17171a 7%,#fffaf0 7% 93%,#17171a 93%);color:#141414;--edge:white}
-.grid .yes[data-team]{box-shadow:0 0 0 3px #20b968;margin-top:3px;height:53px}
-@media(max-width:420px){.grid .yes[data-team]{height:45px}}
 button{cursor:pointer}
 #next,#share{padding:13px 16px;border-radius:10px;font-weight:850;font-size:14px;margin:3px}
 #share{background:#dbf6e9;color:#075436}
@@ -283,7 +281,7 @@ async function start(){
 const kits={
  Flamengo:['#181818','<path stroke="#e21019" stroke-width="6" d="M9 12H31M9 24H31"/><path stroke="#d51620" stroke-width="2" d="M4 11l4-5 6-2m12 0 6 2 4 5"/>'],
  Palmeiras:['#006141','<path fill="none" stroke="white" d="M14 3q6 10 12 0"/>'],
- Vasco:['#19191e','<path fill="white" d="M9 26L28 4l4 2-1 5L10 35H9z"/>'],
+ Vasco:['#19191e','<path fill="white" d="M9 25L28 4l4 2-1 4L9 34Z"/>'],
  Santos:['white',''],
  Fluminense:['#811b3b','<path stroke="white" stroke-width="6" d="M14 6v29M26 6v29M4 16l5-10m27 10L31 6"/><path stroke="#005240" stroke-width="4.5" d="M14 6v29M26 6v29M4 16l5-10m27 10L31 6"/><path fill="none" stroke="white" stroke-width="2" d="M14 4l6 5 6-5"/>'],
  Corinthians:['#fffdf2','<path fill="#181818" d="M9 18l2 6-2 6zm22 0-2 6 2 6zM7 5l3 5-1-5zm26 0-3 5 1-5z"/>']
