@@ -325,7 +325,7 @@ async function guess(p){
   const t=target.stats[i],match=t===v
   const hint=!match&&i>=3?arrow(v<t):''
   const kit=i===4&&p.stats[0]===target.stats[0]?' data-team="'+p.stats[0]+'"':''
-  return '<b style="--i:'+i+'"><u'+kit+' class="'+(match?'yes':'')+'">'+(i===0?shirt(v):i===1?flag(v):i>=3?'<data class="value" value="'+v+'">'+v+'</data>':v)+hint+'</u>'+['TIME','PAÍS','POS.','IDADE','CAMISA'][i]+'</b>'
+  return '<b style="--i:'+i+'"><u'+kit+' class="'+(match?'yes':'')+'">'+(i===0?(match?shirt(v):'<span aria-label="Clube diferente" style="color:inherit;font:inherit">?</span>'):i===1?flag(v):i>=3?'<data class="value" value="'+v+'">'+v+'</data>':v)+hint+'</u>'+['TIME','PAÍS','POS.','IDADE','CAMISA'][i]+'</b>'
  }).join('')+'</div>'
  $('#history').prepend(card)
  if(effects())await new Promise(resolve=>setTimeout(resolve,1610))
