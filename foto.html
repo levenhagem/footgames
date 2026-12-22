@@ -7,7 +7,7 @@
 @font-face{font-family:Urbanist;src:url('fonts/urbanist.woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 body,input,button,input::placeholder{text-transform:uppercase}
-body{margin:0;background:#08794e;color:#142e24;font:16px Urbanist,Arial,sans-serif}
+body{margin:0;background:#054c37;color:#142e24;font:16px Urbanist,Arial,sans-serif}
 header{background:white;border-bottom:1px solid #dce6df}
 nav,main{width:min(94%,560px);margin:auto;text-align:center}
 nav{display:flex;align-items:center;justify-content:space-between;height:66px}
@@ -38,8 +38,12 @@ p{line-height:1.6;margin:15px 0}
 article{margin-top:14px;text-align:left;padding:15px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,2vw,15px);text-align:center;margin-top:12px}
 b{font-size:11px;color:#53685e}
-u{display:flex;justify-content:center;align-items:center;background:#e1e5e8;font-size:clamp(15px,4vw,21px);text-decoration:none;overflow-wrap:anywhere;height:56px;border-radius:9px;margin-bottom:6px;color:#20392e;font-weight:800}
-.yes{background:#49e68b;color:#063d26}
+u{display:flex;justify-content:center;align-items:center;background:#91a1b8;font-size:clamp(15px,4vw,21px);text-decoration:none;overflow-wrap:anywhere;height:56px;border-radius:9px;margin-bottom:6px;color:white;font-weight:800;-webkit-text-stroke:.55px #0008;paint-order:stroke fill;text-shadow:0 1px 2px #0007}
+.yes{background:#20b968}
+body #games{background:#032d23;border-color:#ffffff20}
+body #games :is(strong,em,a){color:white}
+body #games a:hover{background:#104b39}
+body #games a[aria-current]{background:#126346;color:white;box-shadow:inset 3px 0 #43da8b}
 main>small,h1,footer,footer a{color:white}
 h1 em{color:#caffd8}
 footer a{text-decoration:underline}
@@ -49,6 +53,8 @@ footer{margin-top:24px;font-size:12px}
 article>strong{font-size:19px;font-weight:900}
 article>span{display:block;font-size:13px;font-weight:750;margin-top:2px}
 .grid{overflow:hidden}
+.grid b{width:91%;justify-self:center}
+@media(max-width:430px){.grid b{width:96%}}
 .grid b{animation:slide .36s cubic-bezier(.2,.7,.3,1) calc(.15s + var(--i)*.27s) both}
 u{overflow:hidden}
 u svg{width:36px;max-width:78%;height:auto}
@@ -56,7 +62,7 @@ u .flag{width:42px;aspect-ratio:3/2;overflow:hidden;border-radius:5px;box-shadow
 u:has(.rail){display:grid;grid-template-columns:minmax(0,1fr) 28%}
 .value{display:grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums;text-decoration:none}
 @supports (text-box:trim-both cap alphabetic){.value{display:block;text-box:trim-both cap alphabetic;text-align:center}}
-.rail{height:100%;display:grid;place-items:center;background:#cbd3d9;border-left:1px solid #ffffffaa;color:#354953}
+.rail{height:100%;display:grid;place-items:center;background:#8395ae;border-left:1px solid #ffffff63;color:white}
 .rail svg{width:15px}
 @keyframes slide{from{transform:translateY(-102%);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:420px){h1{font-size:8vw}u{height:48px}#games a{font-size:12px}input{padding-inline:9px}}
