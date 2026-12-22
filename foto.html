@@ -125,6 +125,60 @@ section>#portrait{position:relative;padding:0;container-type:inline-size}
 /* Keep light kits distinct from the white card, with or without an arrow. */
 .grid u:is([data-team="Santos"],[data-team="Corinthians"]){position:relative}
 .grid u:is([data-team="Santos"],[data-team="Corinthians"])::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #5264789c;pointer-events:none}
+/* Resultado e histórico */
+#games a{border-radius:6px}
+section,article,#list{box-shadow:none}
+section,figure{border-radius:10px}
+main>small{letter-spacing:2px;font-size:11px;color:#b2e4cd}
+main h1{margin:4px 0 19px;line-height:1.04}
+#history:not(:empty){margin-top:14px;background:white;border-radius:10px;overflow:hidden}
+#history article{margin:0 17px;padding:15px 0;border:0;border-radius:0}
+#history article+article{border-top:1px solid #dce6df}
+#history article>strong{font-size:17px;letter-spacing:-.3px}
+#history article>span{font-size:11px;letter-spacing:.65px}
+#history .grid{margin-top:10px}
+#history .grid b{width:100%;letter-spacing:.4px}
+#history u{border-radius:6px}
+#actions{display:flex;gap:10px}
+#actions button{flex:1;margin:0;border-radius:6px;padding:14px 5px;font-size:13px}
+#actions #share{background:white;border:1px solid #b7cfc3}
+#actions #share:hover{background:#eff8f2}
+#actions #next:hover{background:#05633e}
+#notice:not(:empty){margin-top:10px;font-size:12px}
+section.finished{display:grid;grid-template-columns:46% 54%;align-items:center;padding:22px;gap:20px 0}
+.finished>div:nth-child(2){display:contents}
+.finished #portrait{padding-right:18px}
+.finished figure{height:152px;border-radius:0;border-bottom:2px solid #102e23}
+.finished #portrait img{max-width:100%}
+#identity{padding-top:10px}
+#identity strong{font:italic 900 clamp(17px,10cqw,25px)/1.03 Urbanist,Arial,sans-serif;letter-spacing:-.5px;overflow-wrap:anywhere}
+#identity div{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;font-size:12px;font-weight:750;color:#425a4e}
+#identity svg{width:20px}
+.finished #result{margin:0;text-align:left;border-left:1px solid #dce6df;padding-left:22px}
+#result>strong{font-size:clamp(23px,5vw,34px);font-style:italic;letter-spacing:-1px;line-height:1.05}
+#result.won>strong{color:#08794e}
+#result dl{margin:14px 0 0}
+#result dl div{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid #dce6df;padding:12px 0}
+#result dt{font-size:12px;letter-spacing:.35px;max-width:92px;color:#496257}
+#result dd{font-size:24px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+#result dd small{display:inline;color:#66766e;letter-spacing:0;font-size:15px}
+.finished #actions,.finished #notice{grid-column:1/-1}
+#notice:empty{display:none}
+footer{font-weight:500;text-transform:none;color:#c4e5d5}
+@media(max-width:470px){
+ section.finished{padding:14px;row-gap:15px}
+ .finished #portrait{padding-right:10px}
+ .finished figure{height:clamp(98px,29vw,135px)}
+ .finished #result{padding-left:12px}
+ #result>strong{font-size:clamp(18px,5.4vw,25px)}
+ #result dl{margin-top:8px}
+ #result dl div{padding:9px 0}
+ #result dd{font-size:18px}
+ #result dt,#identity div{font-size:10px}
+ #identity svg{width:16px}
+ #history article{margin:0 11px}
+ #actions button{font-size:11px}
+}
 </style>
 <link rel="stylesheet" href="menu.css">
 <body>
@@ -137,11 +191,11 @@ section>#portrait{position:relative;padding:0;container-type:inline-size}
 <small>Brasileirão • Série A</small>
 <h1>Quem Tá <em>na Foto?</em></h1>
 <section>
-<div id="portrait"><figure></figure>
+<div id="portrait"><figure></figure><div id="identity" hidden></div>
 <div id="known" role="status" aria-label="Pistas acertadas" aria-atomic="true"></div></div>
 <div>
 <div id="result" role="status">Carregando foto…</div>
-<button id="share" hidden>Compartilhar</button><button id="next" hidden>Jogar de novo</button>
+<div id="actions"><button id="share" hidden>Compartilhar</button><button id="next" hidden>Jogar de novo</button></div>
 <div role="status" id="notice"></div><div id="play" hidden>
 <label for="q"><strong id="counter"></strong><span id="bars"></span></label>
 <div id="search">
@@ -303,7 +357,15 @@ function finish(win){
  streak=win?streak+1:0
  save('streak',streak)
  result.classList.toggle('won',win)
- result.innerHTML='<small>'+(win?'Acertou!':'Fim de jogo')+'</small><strong>'+target.name+'</strong>'+target.stats[0]+'<span>'+used.size+'/8 chutes · '+streak+(streak===1?' vitória seguida':' vitórias seguidas')+'</span>'
+ $('section').classList.add('finished')
+ const identity=$('#identity')
+ identity.hidden=false
+ identity.innerHTML='<strong>'+target.name+'</strong><div>'+shirt(target.stats[0])+target.stats[0]+'</div>'
+ const time=[Math.floor(elapsed/60),elapsed%60].map(v=>String(v).padStart(2,'0')).join(':')
+ result.innerHTML='<strong>'+(win?'Acertou!':'Fim de jogo')+'</strong><dl>'+
+  '<div><dt>Chutes</dt><dd>'+used.size+'<small>/8</small></dd></div>'+
+  '<div><dt>Tempo</dt><dd>'+time+'</dd></div>'+
+  '<div><dt>Vitórias seguidas</dt><dd>'+streak+'</dd></div></dl>'
  summary='Footgames • Quem tá na foto? '+(win?used.size:'X')+'/8\n'+[...used].map(p=>p.stats.map((v,i)=>v===target.stats[i]?'🟩':'⬜').join('')).join('\n')
  share.hidden=false
  if(win&&effects()){
@@ -316,7 +378,7 @@ function finish(win){
   }
  }
 }
-let target,photo,used=new Set()
+let startedAt,elapsed,target,photo,used=new Set()
 function progress(){
  $('#counter').textContent='Chute '+(used.size+1)+' de 8'
  $('#bars').innerHTML='<i class="on"></i>'.repeat(used.size+1)+'<i></i>'.repeat(7-used.size)
@@ -324,6 +386,9 @@ function progress(){
 async function start(){
  next.hidden=share.hidden=true
  notice.textContent=''
+ $('section').classList.remove('finished')
+ $('#identity').hidden=true
+ $('#identity').replaceChildren()
  result.classList.remove('won')
  result.textContent='Carregando foto…'
  $('#history').replaceChildren()
@@ -339,6 +404,7 @@ async function start(){
   img.referrerPolicy='no-referrer'
   img.src='https://images.fotmob.com/image_resources/playerimages/'+candidate.id+'.png'
   if(!await Promise.race([img.decode().then(()=>true,()=>false),new Promise(r=>setTimeout(()=>r(false),5000))]))continue
+  startedAt=performance.now()
   target=candidate
   photo=img
   $('figure').append(img)
@@ -397,6 +463,7 @@ function showKnown(){
 }
 async function guess(p){
  if(play.hidden||q.disabled||used.has(p))return
+ elapsed=Math.floor((performance.now()-startedAt)/1000)
  q.disabled=true
  used.add(p)
  q.value=''
