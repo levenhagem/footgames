@@ -61,6 +61,7 @@ article>span{display:block;font-size:13px;font-weight:750;margin-top:2px}
 u{overflow:hidden}
 u svg{width:36px;max-width:78%;height:auto}
 u .flag{width:42px;aspect-ratio:3/2;overflow:hidden;border-radius:5px;box-shadow:0 1px 4px #0002}
+u[data-team]:has(.rail) .value{font-size:clamp(21px,5.8vw,32px)}
 u:has(.rail){display:grid;grid-template-columns:minmax(0,1fr) 28%}
 .value{display:grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums;text-decoration:none}
 @supports (text-box:trim-both cap alphabetic){.value{display:block;text-box:trim-both cap alphabetic;text-align:center}}
@@ -73,7 +74,7 @@ u:has(.rail){display:grid;grid-template-columns:minmax(0,1fr) 28%}
 @media(max-width:420px){body #games a{font-size:12px}}
 .on:nth-child(n+5){background:#efbd24}.on:nth-child(7){background:#f18321}.on:nth-child(8){background:#dc3b40}
 .grid u[data-team]{background:transparent;gap:0}
-.grid u[data-team] .value{display:grid;place-items:center;text-box:normal;height:100%;width:100%;color:white;font-weight:900;font-size:clamp(18px,4vw,24px);-webkit-text-stroke:2.5px var(--edge,#141619);paint-order:stroke fill;text-shadow:0 1px 2px #0008}
+.grid u[data-team] .value{display:grid;place-items:center;text-box:normal;height:100%;width:100%;color:white;font-weight:900;font-size:clamp(22px,6vw,32px);-webkit-text-stroke:2.5px var(--edge,#141619);paint-order:stroke fill;text-shadow:0 1px 2px #0008}
 [data-team="Fluminense"] .value{background:repeating-linear-gradient(90deg,#841234 0 21%,white 21% 25%,#005941 25% 46%,white 46% 50%);--edge:#720b30}
 [data-team="Flamengo"] .value{background:linear-gradient(#151517 20%,#db0d1a 20% 40%,#151517 40% 60%,#db0d1a 60% 80%,#151517 80%)}
 .grid u[data-team="Vasco"] .value{background:linear-gradient(132deg,#17171a calc(34% - .55px),white calc(34% + .55px) calc(66% - .55px),#17171a calc(66% + .55px));color:#db0922;text-shadow:none;-webkit-text-stroke:0;font-weight:900}
@@ -291,15 +292,15 @@ function shirt(team){
  const shape='M14 3L7 5 1 16l6 3 2-4v20h22V15l2 4 6-3-6-11-7-2Q20 9 14 3Z'
  return '<svg viewBox="0 0 40 38" role="img" aria-label="'+team+'"><title>'+team+'</title><path fill="'+fill+'" d="'+shape+'"/>'+details+'<path d="'+shape+'" fill="none" stroke="#18221f" stroke-linejoin="round"/><path d="M14 3Q20 13 26 3" stroke="#252629" fill="none" stroke-width=".8"/></svg>'
 }
-function stripes(a,b,c){
- return '<path fill="'+a+'" d="M0 0h54v12H0z"/><path fill="'+b+'" d="M0 12h54v12H0z"/><path fill="'+c+'" d="M0 24h54v12H0z"/>'
+function stripes(a,b,c,top=12,bottom=24){
+ return '<rect width="54" height="36" fill="'+b+'"/><rect width="54" height="'+top+'" fill="'+a+'"/><rect y="'+bottom+'" width="54" height="'+(36-bottom)+'" fill="'+c+'"/>'
 }
 const flags={
  Brasil:'<rect width="54" height="36" fill="#009c3b"/><path fill="#ffdf00" d="M4 18L27 3l23 15-23 15z"/><circle cx="27" cy="18" r="7" fill="#002776"/><path d="M20 16q7-1 13 5" fill="none" stroke="white" stroke-width="1.5"/>',
  Argentina:stripes('#75aadb','white','#75aadb')+'<circle cx="27" cy="18" r="3.4" fill="#ecad20"/>',
  Itália:'<rect width="54" height="36" fill="white"/><path fill="#009246" d="M0 0h18v36H0z"/><path fill="#ce2b37" d="M36 0h18v36H36z"/>',
  Holanda:stripes('#ae1c28','white','#21468b'),
- Colômbia:stripes('#ffcd00','#003087','#ce1126')+'<path fill="#ffcd00" d="M0 12h54v6H0z"/>',
+ Colômbia:stripes('#ffcd00','#003087','#ce1126',18,27),
  Paraguai:stripes('#d52b1e','white','#0038a8')+'<circle cx="27" cy="18" r="3" fill="gold" stroke="#278450"/>',
  Venezuela:stripes('#fc0','#00247d','#cf142b')+Array.from({length:8},(_,i)=>'<circle cx="27" cy="16" r="1" fill="white" transform="rotate('+(i*18-63)+' 27 26)"/>').join(''),
  Portugal:'<path fill="#f00" d="M0 0h54v36H0z"/><path fill="#060" d="M0 0h22v36H0z"/><circle cx="22" cy="18" r="6" fill="gold"/><path fill="white" stroke="#c00" stroke-width="2" d="M19 15h6v5l-3 2-3-2z"/>',
