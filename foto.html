@@ -31,7 +31,6 @@ input:focus{outline:none;border-color:#171b19}
 #list{position:absolute;top:100%;left:0;width:100%;max-height:min(320px,46dvh);overflow:auto;padding:0;border-radius:0 0 6px 6px;scrollbar-color:#848b90 white;z-index:2}
 #list:empty{display:none}
 #list button div{display:grid;gap:2px;font-size:14px;line-height:1.12;font-weight:900;color:#1b2526}
-#list button span{font-size:11px;font-weight:600;color:#526166}
 #list button b{display:grid;place-items:center;background:#899cb0;color:white;font-size:11px;font-weight:850;border-radius:4px;min-width:29px;height:27px;text-shadow:0 1px 2px #0005}
 #list button{min-height:49px;padding:8px 19px;border-radius:0;align-items:center;display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px}
 #list button:hover,#list button:focus{background:#c6efda;color:#064c34;outline-offset:-2px}
@@ -202,7 +201,6 @@ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}
 const players=roster.map(([name,club,country,pos,shirt,birth,id])=>({
  name,id,stats:[club,country,pos,+today.slice(0,4)-birth.slice(0,4)-(today.slice(5)<birth.slice(5)),shirt]
 }))
-const aliases={'Gabriel Barbosa':'gabigol','José López':'flaco lopez','Léo':'leo jardim','Ganso':'paulo henrique ganso'}
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const share=$('#share'),notice=$('#notice'),fold=$('#fold'),motion=$('#motion')
 function read(k){try{return localStorage.getItem('foto.'+k)}catch{return null}}
@@ -366,12 +364,12 @@ function suggest(){
  list.replaceChildren()
  const term=clean(q.value.trim())
  if((term.match(/[a-z]/g)||[]).length<2)return
- const rank=p=>clean(p.name).startsWith(term)?0:clean(p.name+' '+(aliases[p.name]||'')).includes(term)?1:clean(p.stats[0]).includes(term)?2:3
- const matches=players.filter(p=>!used.has(p)&&rank(p)<3).sort((a,b)=>rank(a)-rank(b))
+ const matches=players.filter(p=>!used.has(p)&&clean(p.name).includes(term))
+ matches.sort((a,b)=>Number(clean(b.name).startsWith(term))-Number(clean(a.name).startsWith(term)))
  list.scrollTop=0
  for(const p of matches){
   const btn=document.createElement('button')
-  btn.innerHTML='<div>'+p.name+'<span>'+p.stats[0]+'</span></div><b>'+p.stats[2]+'</b>'
+  btn.innerHTML='<div>'+p.name+'</div><b>'+p.stats[2]+'</b>'
   btn.onclick=()=>guess(p)
   list.append(btn)
  }
