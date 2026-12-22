@@ -121,6 +121,7 @@ section>#portrait{position:relative;padding:0;container-type:inline-size}
 #known .right{right:6%}
 #known svg{display:block;width:clamp(32px,9cqw,42px);height:auto}
 #known .flag{aspect-ratio:3/2;border-radius:4px;overflow:hidden;box-shadow:0 1px 4px #0002}
+#known svg.shirtNumber{width:clamp(42px,10cqw,54px)}
 #known small{display:block;font-size:10px;letter-spacing:.4px}
 /* Keep light kits distinct from the white card, with or without an arrow. */
 .grid u:is([data-team="Santos"],[data-team="Corinthians"]){position:relative}
@@ -458,7 +459,7 @@ function showKnown(){
  const [club,country,pos,age,number]=target.stats
  const hits=target.stats.map((v,i)=>[...used].some(p=>p.stats[i]===v))
  const left=[hits[2]?'<div aria-label="Posição '+pos+'">'+pos+'</div>':'',hits[1]?flag(country):'',hits[0]?shirt(club):''].join('')
- const right=[hits[3]?'<div><small>Idade</small>'+age+'</div>':'',hits[4]?'<div><small>Camisa</small>'+number+'</div>':''].join('')
+ const right=[hits[3]?'<div><small>Idade</small>'+age+'</div>':'',hits[4]?'<svg class="shirtNumber" role="img" aria-label="Camisa '+number+'" viewBox="0 0 48 46"><path fill="#07543e" d="M16 3Q24 9 32 3L40 6 47 18 39 22 36 17V43H12V17L9 22 1 18 8 6Z"/><path d="M16 4Q24 15 32 4" fill="none" stroke="#b9efd3" stroke-width="2"/><text x="24" y="32" text-anchor="middle" font-size="18" font-weight="900" fill="white">'+number+'</text></svg>':''].join('')
  $('#known').innerHTML='<div class="left">'+left+'</div><div class="right">'+right+'</div>'
 }
 async function guess(p){
