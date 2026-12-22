@@ -4,7 +4,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Futecross • Cruzadinhas de futebol</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
 <body class="setup">
+<nav id="games" aria-label="Jogos">
+<strong>Foot<em>games</em></strong>
+<a href="/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7zM9 9h6v6H9z"/></svg>Futecross</a>
+<a href="foto.html"><svg viewBox="0 0 24 24"><path d="M2 9V4h5m10 0h5v5m0 6v5h-5M7 20H2v-5M6 18c1-6 11-6 12 0"/><circle cx="12" cy="9" r="3.5"/></svg>Quem Tá na Foto?</a>
+</nav>
 <header><nav>
 <h1><svg viewBox="0 0 56 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h7M2 21h9M6 30h8"/><circle cx="34" cy="21" r="18"/><path d="M34 14V8M41 19l7-2M38 27l4 7M30 27l-5 7M27 19l-7-2" stroke-width="2"/></g><path fill="currentColor" d="M34 13l8 6-3 9H29l-3-9zM26 5l8 5 8-5-8-2zM17 21l6-4-1-9zm34 0-6-4 1-9zM21 33l7-2 3 8zm26 0-7-2-3 8z"/></svg>Fute<span>cross</span></h1>
 <button id="help" aria-label="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v-.2"/></svg><span>Como jogar</span></button>
@@ -57,7 +63,6 @@
 <label>Quantidade de palavras <output>12</output><input type="range" name="qty" min="5" max="20" value="12"></label>
 <div class="range"><span>5</span><span>20</span></div>
 <p role="alert"></p><footer><button type="button">Cancelar</button><button class="primary" disabled>Jogar agora</button></footer>
-<a href="foto.html" style="display:flex;align-items:center;gap:12px;margin-top:18px;background:#ddf5e6;color:#075e40;padding:15px;border-radius:12px;text-decoration:none;font-weight:800"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span><small style="display:block;letter-spacing:1px">NOVO JOGO</small>Quem Tá na Foto?</span><span style="margin-left:auto;font-size:23px">→</span></a>
 </form></div>
 <dialog id="info"><article></article><footer><button class="primary">Entendi</button></footer></dialog>
 <script type="module" src="app.mjs"></script>
