@@ -16,7 +16,7 @@ main{padding:32px 0}
 small,label{font-size:12px;letter-spacing:1.6px;font-weight:800;color:#08794e;text-transform:uppercase}
 h1{font-size:clamp(34px,8vw,48px);letter-spacing:-1.7px;margin:5px 0 18px;font-weight:900;font-style:italic}
 section,article,#list{background:white;border:1px solid #dce6df;border-radius:20px;box-shadow:0 5px 22px #123e2410}
-figure{margin:0;border-radius:19px 19px 0 0;background:radial-gradient(circle at 50% 95%,#c4edd5 0 34%,transparent 34.4% 43%,#c4edd5 43.3% 43.6%,transparent 44%),repeating-linear-gradient(115deg,#edf9f1 0 40px,#e6f6ec 40px 80px);height:clamp(172px,27svh,236px);overflow:hidden;display:flex;justify-content:center;align-items:end}
+figure{margin:0;border-radius:19px 19px 0 0;background:white;height:clamp(172px,27svh,236px);overflow:hidden;display:flex;justify-content:center;align-items:end}
 img{height:94%;filter:blur(17px);transition:filter .38s}
 section>div{padding:18px}
 label{display:flex;justify-content:space-between;align-items:center}
@@ -30,20 +30,34 @@ input:focus{outline:2px solid #08794e}
 button{cursor:pointer;font-weight:750;padding:13px;border-radius:10px}
 #list{position:absolute;top:calc(100% + 5px);width:100%;max-height:235px;overflow:auto;padding:5px;border-radius:12px;z-index:2}
 #list:empty{display:none}
-#list button{display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px}
+#list button svg{width:26px;height:26px}#list button{align-items:center;display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px}
 #list button:hover,#list button:focus{background:#def5e7}
 span,p,footer{color:#52695e;font-size:14px;font-weight:600}
 p{line-height:1.6;margin:15px 0}
-article{text-align:left;padding:15px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1.6fr 1.35fr 1fr .95fr .95fr;gap:5px;text-align:center;margin-top:12px}
+article{margin-top:14px;text-align:left;padding:15px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr 1fr;gap:5px;text-align:center;margin-top:12px}
 b{font-size:11px;color:#53685e}
-u{display:flex;justify-content:center;align-items:center;background:#edf1ef;font-size:clamp(11px,3vw,15px);text-decoration:none;overflow-wrap:anywhere;height:46px;border-radius:9px;margin-bottom:6px;color:#20392e;font-weight:800}
+u{display:flex;justify-content:center;align-items:center;background:#e1e5e8;font-size:clamp(11px,3vw,15px);text-decoration:none;overflow-wrap:anywhere;height:56px;border-radius:9px;margin-bottom:6px;color:#20392e;font-weight:800}
 .yes{background:#08794e;color:white}
 #result{font-size:21px;font-weight:800;margin-bottom:12px}
 footer{margin-top:24px;font-size:12px}
 @media(max-width:430px){main{padding:18px 0}article{padding:10px}.grid{gap:3px}b{font-size:10px}section>div{padding:14px}}
+u{gap:2px;position:relative;overflow:hidden}
+u svg{width:38px;max-width:86%;height:auto}
+u svg.arrow{width:17px;flex:none}
+article{animation:slide .28s ease-out}
+u:after{content:"";position:absolute;inset:0;background:#cfd6da;animation:unveil .36s cubic-bezier(.2,.7,.3,1) calc(.15s + var(--i)*.27s) both}
+@keyframes unveil{to{transform:translateY(-101%)}}
+@keyframes slide{from{transform:translateY(-12px);opacity:0}}
+@media(prefers-reduced-motion:reduce){article,u:after{animation:none}u:after{display:none}}
 </style>
-<header><nav><strong>Foot<em>games</em></strong><a href="/">← Futecross</a></nav></header>
+<link rel="stylesheet" href="menu.css">
+<body>
+<nav id="games" aria-label="Jogos">
+<strong>Foot<em>games</em></strong>
+<a href="/"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7zM9 9h6v6H9z"/></svg>Futecross</a>
+<a href="foto.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M2 9V4h5m10 0h5v5m0 6v5h-5M7 20H2v-5M6 18c1-6 11-6 12 0"/><circle cx="12" cy="9" r="3.5"/></svg>Quem Tá na Foto?</a>
+</nav>
 <main>
 <small>Brasileirão • Série A</small>
 <h1>Quem Tá <em>na Foto?</em></h1>
@@ -58,7 +72,7 @@ footer{margin-top:24px;font-size:12px}
 <input type="search" id="q" placeholder="Digite o nome do jogador…" autocomplete="off" aria-label="Nome do jogador">
 <div id="list"></div></div></div></div>
 </section>
-<p>Cada chute deixa a foto mais nítida.<br><em>Verde</em> indica acerto. ↑ Maior &nbsp; ↓ Menor</p>
+
 <div id="history" aria-live="polite"></div>
 <footer>Elencos de dez/2026 · Dados e fotos via <a href="https://www.fotmob.com/">FotMob</a></footer>
 </main>
@@ -148,8 +162,25 @@ async function start(){
  next.textContent='Tentar novamente'
  next.hidden=false
 }
-function guess(p){
- if(play.hidden||used.has(p))return
+const kits={
+ Flamengo:['#141519','<path stroke="#e42a39" stroke-width="6" d="M9 12H31M9 23H31M9 34H31"/>'],
+ Palmeiras:['#006338','<path stroke="#d8c991" d="M10 10v26m20-26v26"/><circle cx="25" cy="12" r="3" fill="none" stroke="white"/>'],
+ Vasco:['#19191e','<path stroke="white" stroke-width="6" d="M8 34L30 5"/><path fill="#e62f36" d="M23 9h4v2h2v4h-2v2h-4v-2h-2v-4h2z"/>'],
+ Santos:['white','<path stroke="#15161b" d="M7 6l6-2m14 0 6 2M9 16v19m22-19v19"/><path fill="#17171b" d="M23 10h5v5l-2.5 2-2.5-2z"/>'],
+ Fluminense:['#84193d','<path stroke="white" stroke-width="7" d="M14 5v30M25 5v30"/><path stroke="#065540" stroke-width="5" d="M14 5v30M25 5v30"/>'],
+ Corinthians:['white','<path fill="#15161a" d="M2 14l6 3-1 2-6-3zM32 17l6-3 1 2-6 3z"/><circle cx="25" cy="13" r="3" stroke="#d72d3c" fill="#222"/>']
+}
+function shirt(team){
+ const [fill,details]=kits[team]
+ const shape='M14 3L7 5 1 16l6 3 2-4v20h22V15l2 4 6-3-6-11-7-2Q20 10 14 3Z'
+ return '<svg viewBox="0 0 40 38" role="img" aria-label="'+team+'"><title>'+team+'</title><path fill="'+fill+'" d="'+shape+'"/>'+details+'<path d="'+shape+'" fill="none" stroke="#18221f" stroke-linejoin="round"/><path d="M14 3Q20 13 26 3" stroke="#252629" fill="none" stroke-width="1.6"/></svg>'
+}
+function arrow(up){
+ return '<svg class="arrow" role="img" aria-label="'+(up?'Maior':'Menor')+'" viewBox="0 0 20 20"><path transform="rotate('+(up?0:180)+' 10 10)" d="M4 9l6-6 6 6M10 4v13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+}
+async function guess(p){
+ if(play.hidden||q.disabled||used.has(p))return
+ q.disabled=true
  used.add(p)
  q.value=''
  q.blur()
@@ -157,10 +188,12 @@ function guess(p){
  const card=document.createElement('article')
  card.innerHTML='<strong>'+p.name+'</strong><div class="grid">'+p.stats.map((v,i)=>{
   const t=target.stats[i],match=t===v
-  const hint=match?' ✓':i<3?'':v<t?' ↑':' ↓'
-  return '<b><u class="'+(match?'yes':'')+'">'+v+hint+'</u>'+['Time','País','Posição','Idade','Camisa'][i]+'</b>'
+  const hint=!match&&i>=3?arrow(v<t):''
+  return '<b><u style="--i:'+i+'" class="'+(match?'yes':'')+'">'+(i===0?shirt(v):v)+hint+'</u>'+['Time','País','Posição','Idade','Camisa'][i]+'</b>'
  }).join('')+'</div>'
  $('#history').prepend(card)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,1610))
+ q.disabled=false
  const win=p===target
  if(win||used.size===8){
   photo.style.filter='none'
@@ -177,10 +210,11 @@ function guess(p){
 function suggest(){
  list.replaceChildren()
  const term=clean(q.value.trim())
+ if((term.match(/[a-z]/g)||[]).length<2)return
  for(const p of players){
   if(used.has(p)||!clean(p.name+' '+(aliases[p.name]||'')+' '+p.stats[0]).includes(term))continue
   const btn=document.createElement('button')
-  btn.innerHTML=p.name+'<span>'+p.stats[0]+'</span>'
+  btn.innerHTML=p.name+shirt(p.stats[0])
   btn.onclick=()=>guess(p)
   list.append(btn)
  }
