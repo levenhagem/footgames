@@ -6,6 +6,7 @@
 <style>
 @font-face{font-family:Urbanist;src:url('fonts/urbanist.woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
+body,input,button,input::placeholder{text-transform:uppercase}
 body{margin:0;background:#f5f8f5;color:#142e24;font:16px Urbanist,Arial,sans-serif}
 header{background:white;border-bottom:1px solid #dce6df}
 nav,main{width:min(94%,560px);margin:auto;text-align:center}
@@ -17,7 +18,7 @@ small,label{font-size:12px;letter-spacing:1.6px;font-weight:800;color:#08794e;te
 h1{font-size:clamp(34px,8vw,48px);letter-spacing:-1.7px;margin:5px 0 18px;font-weight:900;font-style:italic}
 section,article,#list{background:white;border:1px solid #dce6df;border-radius:20px;box-shadow:0 5px 22px #123e2410}
 figure{margin:0;border-radius:19px 19px 0 0;background:white;height:clamp(172px,27svh,236px);overflow:hidden;display:flex;justify-content:center;align-items:end}
-img{height:94%;filter:blur(17px);transition:filter .38s}
+figure img{height:94%;filter:blur(17px);transition:filter .38s}
 section>div{padding:18px}
 label{display:flex;justify-content:space-between;align-items:center}
 #bars{display:flex;gap:4px;width:42%}
@@ -28,28 +29,35 @@ input,button{font:inherit;color:inherit;border:0;background:white}
 input{width:100%;border:1px solid #c6d8cd;border-radius:12px;padding:15px 16px;font-weight:600}
 input:focus{outline:2px solid #08794e}
 button{cursor:pointer;font-weight:750;padding:13px;border-radius:10px}
-#list{position:absolute;top:calc(100% + 5px);width:100%;max-height:235px;overflow:auto;padding:5px;border-radius:12px;z-index:2}
+#list{position:absolute;top:calc(100% + 5px);width:100%;max-height:235px;overflow:auto;padding:0;border-radius:0;z-index:2}
 #list:empty{display:none}
-#list button svg{width:26px;height:26px}#list button{align-items:center;display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px}
-#list button:hover,#list button:focus{background:#def5e7}
+#list button svg{width:26px;height:26px}#list button{border-radius:0;align-items:center;display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px}
+#list button:hover,#list button:focus{background:#c6efda;color:#064c34;outline-offset:-2px}
 span,p,footer{color:#52695e;font-size:14px;font-weight:600}
 p{line-height:1.6;margin:15px 0}
 article{margin-top:14px;text-align:left;padding:15px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr 1fr;gap:5px;text-align:center;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,2vw,15px);text-align:center;margin-top:12px}
 b{font-size:11px;color:#53685e}
-u{display:flex;justify-content:center;align-items:center;background:#e1e5e8;font-size:clamp(11px,3vw,15px);text-decoration:none;overflow-wrap:anywhere;height:56px;border-radius:9px;margin-bottom:6px;color:#20392e;font-weight:800}
+u{display:flex;justify-content:center;align-items:center;background:#e1e5e8;font-size:clamp(15px,4vw,21px);text-decoration:none;overflow-wrap:anywhere;height:56px;border-radius:9px;margin-bottom:6px;color:#20392e;font-weight:800}
 .yes{background:#08794e;color:white}
 #result{font-size:21px;font-weight:800;margin-bottom:12px}
 footer{margin-top:24px;font-size:12px}
 @media(max-width:430px){main{padding:18px 0}article{padding:10px}.grid{gap:3px}b{font-size:10px}section>div{padding:14px}}
-u{gap:2px;position:relative;overflow:hidden}
-u svg{width:38px;max-width:86%;height:auto}
-u svg.arrow{width:17px;flex:none}
-article{animation:slide .28s ease-out}
-u:after{content:"";position:absolute;inset:0;background:#cfd6da;animation:unveil .36s cubic-bezier(.2,.7,.3,1) calc(.15s + var(--i)*.27s) both}
-@keyframes unveil{to{transform:translateY(-101%)}}
-@keyframes slide{from{transform:translateY(-12px);opacity:0}}
-@media(prefers-reduced-motion:reduce){article,u:after{animation:none}u:after{display:none}}
+article>strong{font-size:19px;font-weight:900}
+article>span{display:block;font-size:13px;font-weight:750;margin-top:2px}
+.grid{overflow:hidden}
+.grid b{animation:slide .36s cubic-bezier(.2,.7,.3,1) calc(.15s + var(--i)*.27s) both}
+u{overflow:hidden}
+u svg{width:36px;max-width:78%;height:auto}
+.flag{width:32px;aspect-ratio:1;border-radius:50%;box-shadow:0 1px 4px #0002}
+u:has(.rail){display:grid;grid-template-columns:1fr 28%}
+.rail{height:100%;display:grid;place-items:center;background:#cbd3d9;border-left:1px solid #ffffffaa;color:#354953}
+.rail svg{width:15px}
+@keyframes slide{from{transform:translateY(-102%);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:420px){h1{font-size:8vw}u{height:48px}#games a{font-size:12px}input{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){.grid b{animation:none}}
+@media(min-width:1101px){body #games a{font-size:14px}}
+@media(max-width:420px){body #games a{font-size:12px}}
 </style>
 <link rel="stylesheet" href="menu.css">
 <body>
@@ -163,20 +171,37 @@ async function start(){
  next.hidden=false
 }
 const kits={
- Flamengo:['#141519','<path stroke="#e42a39" stroke-width="6" d="M9 12H31M9 23H31M9 34H31"/>'],
- Palmeiras:['#006338','<path stroke="#d8c991" d="M10 10v26m20-26v26"/><circle cx="25" cy="12" r="3" fill="none" stroke="white"/>'],
- Vasco:['#19191e','<path stroke="white" stroke-width="6" d="M8 34L30 5"/><path fill="#e62f36" d="M23 9h4v2h2v4h-2v2h-4v-2h-2v-4h2z"/>'],
- Santos:['white','<path stroke="#15161b" d="M7 6l6-2m14 0 6 2M9 16v19m22-19v19"/><path fill="#17171b" d="M23 10h5v5l-2.5 2-2.5-2z"/>'],
- Fluminense:['#84193d','<path stroke="white" stroke-width="7" d="M14 5v30M25 5v30"/><path stroke="#065540" stroke-width="5" d="M14 5v30M25 5v30"/>'],
- Corinthians:['white','<path fill="#15161a" d="M2 14l6 3-1 2-6-3zM32 17l6-3 1 2-6 3z"/><circle cx="25" cy="13" r="3" stroke="#d72d3c" fill="#222"/>']
+ Flamengo:['#181818','<path stroke="#e21019" stroke-width="6" d="M9 12H31M9 24H31"/><path stroke="#d51620" stroke-width="2" d="M4 11l4-5 6-2m12 0 6 2 4 5"/>'],
+ Palmeiras:['#006141','<path fill="none" stroke="white" d="M14 3q6 10 12 0"/>'],
+ Vasco:['#19191e','<path fill="white" d="M9 26L28 4l4 2-1 5L10 35H9z"/>'],
+ Santos:['white',''],
+ Fluminense:['#811b3b','<path stroke="white" stroke-width="6" d="M14 6v29M26 6v29M4 16l5-10m27 10L31 6"/><path stroke="#005240" stroke-width="4.5" d="M14 6v29M26 6v29M4 16l5-10m27 10L31 6"/><path fill="none" stroke="white" stroke-width="2" d="M14 4l6 5 6-5"/>'],
+ Corinthians:['#fffdf2','<path fill="#181818" d="M9 18l2 6-2 6zm22 0-2 6 2 6zM7 5l3 5-1-5zm26 0-3 5 1-5z"/>']
 }
 function shirt(team){
  const [fill,details]=kits[team]
- const shape='M14 3L7 5 1 16l6 3 2-4v20h22V15l2 4 6-3-6-11-7-2Q20 10 14 3Z'
- return '<svg viewBox="0 0 40 38" role="img" aria-label="'+team+'"><title>'+team+'</title><path fill="'+fill+'" d="'+shape+'"/>'+details+'<path d="'+shape+'" fill="none" stroke="#18221f" stroke-linejoin="round"/><path d="M14 3Q20 13 26 3" stroke="#252629" fill="none" stroke-width="1.6"/></svg>'
+ const shape='M14 3L7 5 1 16l6 3 2-4v20h22V15l2 4 6-3-6-11-7-2Q20 9 14 3Z'
+ return '<svg viewBox="0 0 40 38" role="img" aria-label="'+team+'"><title>'+team+'</title><path fill="'+fill+'" d="'+shape+'"/>'+details+'<path d="'+shape+'" fill="none" stroke="#18221f" stroke-linejoin="round"/><path d="M14 3Q20 13 26 3" stroke="#252629" fill="none" stroke-width=".8"/></svg>'
+}
+function stripes(a,b,c){
+ return '<path fill="'+a+'" d="M0 0h36v12H0z"/><path fill="'+b+'" d="M0 12h36v12H0z"/><path fill="'+c+'" d="M0 24h36v12H0z"/>'
+}
+const flags={
+ Brasil:'<rect width="36" height="36" fill="#009c3b"/><path fill="#ffdf00" d="M1 18L18 6l17 12-17 12z"/><circle cx="18" cy="18" r="7" fill="#002776"/><path d="M11 16q7-1 13 5" fill="none" stroke="white" stroke-width="1.5"/>',
+ Argentina:stripes('#75aadb','white','#75aadb')+'<circle cx="18" cy="18" r="3.4" fill="#ecad20"/>',
+ Itália:'<g transform="rotate(-90 18 18)">'+stripes('#009246','white','#ce2b37')+'</g>',
+ Holanda:stripes('#ae1c28','white','#21468b'),
+ Colômbia:stripes('#ffcd00','#003087','#ce1126')+'<path fill="#ffcd00" d="M0 12h36v6H0z"/>',
+ Paraguai:stripes('#d52b1e','white','#0038a8')+'<circle cx="18" cy="18" r="3" fill="gold" stroke="#278450"/>',
+ Venezuela:stripes('#fc0','#00247d','#cf142b')+Array.from({length:8},(_,i)=>'<circle cx="18" cy="16" r="1" fill="white" transform="rotate('+(i*18-63)+' 18 26)"/>').join(''),
+ Portugal:'<path fill="#f00" d="M0 0h36v36H0z"/><path fill="#060" d="M0 0h15v36H0z"/><circle cx="15" cy="18" r="6" fill="gold"/><path fill="white" stroke="#c00" stroke-width="2" d="M12 15h6v5l-3 2-3-2z"/>',
+ Uruguai:'<rect width="36" height="36" fill="white"/><path stroke="#0038a8" stroke-width="4" d="M18 6h18M18 14h18M0 22h36M0 30h36"/><circle fill="#f5b51c" cx="11" cy="11" r="5"/>'
+}
+function flag(country){
+ return '<svg class="flag" viewBox="0 0 36 36" role="img" aria-label="'+country+'"><title>'+country+'</title>'+flags[country]+'</svg>'
 }
 function arrow(up){
- return '<svg class="arrow" role="img" aria-label="'+(up?'Maior':'Menor')+'" viewBox="0 0 20 20"><path transform="rotate('+(up?0:180)+' 10 10)" d="M4 9l6-6 6 6M10 4v13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ return '<span class="rail"><svg role="img" aria-label="'+(up?'Maior':'Menor')+'" viewBox="0 0 16 28"><path transform="rotate('+(up?0:180)+' 8 14)" d="M2 9l6-6 6 6M2 17l6-6 6 6M2 25l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 }
 async function guess(p){
  if(play.hidden||q.disabled||used.has(p))return
@@ -186,10 +211,10 @@ async function guess(p){
  q.blur()
  list.replaceChildren()
  const card=document.createElement('article')
- card.innerHTML='<strong>'+p.name+'</strong><div class="grid">'+p.stats.map((v,i)=>{
+ card.innerHTML='<strong>'+p.name+'</strong><span>'+p.stats[0]+'</span><div class="grid">'+p.stats.map((v,i)=>{
   const t=target.stats[i],match=t===v
   const hint=!match&&i>=3?arrow(v<t):''
-  return '<b><u style="--i:'+i+'" class="'+(match?'yes':'')+'">'+(i===0?shirt(v):v)+hint+'</u>'+['Time','País','Posição','Idade','Camisa'][i]+'</b>'
+  return '<b style="--i:'+i+'"><u class="'+(match?'yes':'')+'">'+(i===0?shirt(v):i===1?flag(v):v)+hint+'</u>'+['TIME','PAÍS','POS.','IDADE','CAMISA'][i]+'</b>'
  }).join('')+'</div>'
  $('#history').prepend(card)
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,1610))
