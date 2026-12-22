@@ -78,8 +78,8 @@ u:has(.rail){display:grid;grid-template-columns:minmax(0,1fr) 28%}
 [data-team="Flamengo"] .value{background:linear-gradient(#151517 20%,#db0d1a 20% 40%,#151517 40% 60%,#db0d1a 60% 80%,#151517 80%)}
 .grid u[data-team="Vasco"] .value{background:linear-gradient(132deg,#17171a calc(34% - .55px),white calc(34% + .55px) calc(66% - .55px),#17171a calc(66% + .55px));color:#db0922;text-shadow:none;-webkit-text-stroke:0;font-weight:900}
 [data-team="Palmeiras"] .value{background:#00643e;--edge:#003221}
-.grid u[data-team="Santos"] .value{background:white;color:#161616;--edge:white;border-radius:8px}
-.grid u[data-team="Corinthians"] .value{background:linear-gradient(90deg,#17171a 7%,#fffaf0 7% 93%,#17171a 93%);color:#141414;--edge:white}
+.grid u[data-team="Santos"] .value{background:#f1f3f6;color:#161616;--edge:white}
+.grid u[data-team="Corinthians"] .value{background:linear-gradient(90deg,#17171a 7%,#faf7ee 7% 93%,#17171a 93%);color:#141414;--edge:white}
 button{cursor:pointer}
 #next,#share{padding:13px 16px;border-radius:10px;font-weight:850;font-size:14px;margin:3px}
 #share{background:#dbf6e9;color:#075436}
@@ -122,6 +122,9 @@ section>#portrait{position:relative;padding:0;container-type:inline-size}
 #known svg{display:block;width:clamp(32px,9cqw,42px);height:auto}
 #known .flag{aspect-ratio:3/2;border-radius:4px;overflow:hidden;box-shadow:0 1px 4px #0002}
 #known small{display:block;font-size:10px;letter-spacing:.4px}
+/* Keep light kits distinct from the white card, with or without an arrow. */
+.grid u:is([data-team="Santos"],[data-team="Corinthians"]){position:relative}
+.grid u:is([data-team="Santos"],[data-team="Corinthians"])::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #5264789c;pointer-events:none}
 </style>
 <link rel="stylesheet" href="menu.css">
 <body>
@@ -152,46 +155,106 @@ section>#portrait{position:relative;padding:0;container-type:inline-size}
 <script type="module">
 // Nome, clube, seleção, posição, camisa, nascimento, ID FotMob
 const roster=[
+["Adson","Vasco","Brasil","ATA",28,"2000-10-06",1255479],
+["Agustín Canobbio","Fluminense","Uruguai","ATA",17,"1998-10-01",840212],
+["Agustín Giay","Palmeiras","Argentina","DEF",4,"2004-01-16",1358345],
 ["Agustín Rossi","Flamengo","Argentina","GOL",1,"1995-08-21",616528],
+["Alan Saldivia","Vasco","Uruguai","DEF",4,"2002-04-06",1381731],
+["Alex Sandro","Flamengo","Brasil","DEF",26,"1991-01-26",157865],
+["Alexander Barboza","Palmeiras","Argentina","DEF",2,"1995-03-16",657969],
+["Allan","Corinthians","Brasil","MC",29,"1997-03-03",676625],
+["Álvaro Barreal","Santos","Argentina","ATA",22,"2000-08-17",959915],
+["André Carrillo","Corinthians","Peru","MC",19,"1991-06-14",246414],
+["André Ramalho","Corinthians","Brasil","DEF",5,"1992-02-16",251244],
 ["Andreas Pereira","Palmeiras","Brasil","MC",8,"1996-01-01",575779],
 ["Andrés Gómez","Vasco","Colômbia","ATA",11,"2002-09-12",1353421],
+["Ayrton Lucas","Flamengo","Brasil","DEF",6,"1997-06-19",578391],
+["Benjamín Rollheiser","Santos","Argentina","MC",32,"2000-03-24",1073365],
+["Bidu","Corinthians","Brasil","DEF",21,"1999-05-04",1130833],
 ["Brenner","Vasco","Brasil","ATA",20,"2000-01-16",856464],
 ["Breno Bidon","Corinthians","Brasil","MC",7,"2005-02-20",1380775],
+["Bruno Fuchs","Palmeiras","Brasil","DEF",3,"1999-04-01",1043908],
 ["Bruno Henrique","Flamengo","Brasil","ATA",27,"1990-12-30",638778],
+["Carlos Cuesta","Vasco","Colômbia","DEF",46,"1999-03-09",834032],
 ["Carlos Miguel","Palmeiras","Brasil","GOL",1,"1998-10-09",1043826],
+["Claudio Spinelli","Vasco","Argentina","ATA",77,"1997-01-21",834759],
+["Cuiabano","Vasco","Brasil","DEF",66,"2003-02-16",1476545],
+["Daniel Fuzato","Vasco","Brasil","GOL",13,"1997-07-04",844493],
+["Danilo","Flamengo","Brasil","DEF",13,"1991-07-15",208077],
+["David","Vasco","Brasil","ATA",7,"1995-10-17",656526],
+["Erick Pulgar","Flamengo","Chile","MC",5,"1994-01-15",335606],
+["Éverton","Santos","Brasil","ATA",7,"1996-03-22",528348],
 ["Fábio","Fluminense","Brasil","GOL",1,"1980-09-30",30441],
+["Felipe Anderson","Palmeiras","Brasil","ATA",7,"1993-04-15",230190],
+["Felipe Longo","Corinthians","Brasil","GOL",40,"2005-03-05",1648043],
 ["Gabriel Barbosa","Santos","Brasil","ATA",9,"1996-08-30",450848],
 ["Gabriel Brazão","Santos","Brasil","GOL",77,"2000-10-05",982426],
+["Gabriel Menino","Santos","Brasil","DEF",25,"2000-09-29",1137671],
 ["Gabriel Paulista","Corinthians","Brasil","DEF",3,"1990-11-26",177503],
 ["Ganso","Fluminense","Brasil","MC",10,"1989-10-12",127400],
 ["Germán Cano","Fluminense","Argentina","ATA",14,"1988-01-02",113616],
 ["Giorgian De Arrascaeta","Flamengo","Uruguai","MC",10,"1994-06-01",438647],
+["Gonzalo Plata","Flamengo","Equador","ATA",19,"2000-11-01",980311],
+["Guga","Fluminense","Brasil","DEF",23,"1998-08-29",941490],
+["Gui Negão","Corinthians","Brasil","ATA",56,"2007-02-06",1652599],
 ["Guilherme Arana","Fluminense","Brasil","DEF",13,"1997-04-14",535596],
+["Guillermo Varela","Flamengo","Uruguai","DEF",2,"1993-03-24",465614],
 ["Gustavo Gómez","Palmeiras","Paraguai","DEF",15,"1993-05-06",274392],
 ["Gustavo Henrique","Corinthians","Brasil","DEF",13,"1993-03-24",323352],
+["Hércules","Fluminense","Brasil","MC",35,"2000-10-20",1354485],
 ["Hugo Souza","Corinthians","Brasil","GOL",1,"1999-01-31",960887],
 ["Hulk","Fluminense","Brasil","ATA",7,"1986-07-25",20276],
+["Igor Rabello","Fluminense","Brasil","DEF",21,"1995-04-28",591315],
+["Igor Vinícius","Santos","Brasil","DEF",18,"1997-04-01",916348],
+["Jair","Vasco","Brasil","MC",8,"1994-08-26",543804],
+["Jefferson Savarino","Fluminense","Venezuela","ATA",11,"1996-11-11",501636],
+["Jesse Lingard","Corinthians","Inglaterra","ATA",77,"1992-12-15",299215],
 ["Jhon Arias","Palmeiras","Colômbia","MC",11,"1997-09-21",1023030],
+["João Paulo","Santos","Brasil","GOL",34,"1995-06-29",535896],
+["João Schmidt","Santos","Brasil","MC",5,"1993-05-19",345905],
 ["Joaquín Piquerez","Palmeiras","Uruguai","DEF",22,"1998-08-24",861661],
+["Jorge Carrascal","Flamengo","Colômbia","ATA",15,"1998-05-25",784834],
+["Jorginho","Flamengo","Itália","MC",21,"1991-12-20",282775],
 ["José López","Palmeiras","Argentina","ATA",42,"2000-12-06",1216079],
+["Kevin Serna","Fluminense","Colômbia","ATA",90,"1997-12-17",1109119],
 ["Léo","Vasco","Brasil","GOL",1,"1995-03-20",577950],
 ["Léo Ortiz","Flamengo","Brasil","DEF",3,"1996-01-03",845976],
 ["Léo Pereira","Flamengo","Brasil","DEF",4,"1996-01-31",523801],
 ["Luan Peres","Santos","Brasil","DEF",14,"1994-07-19",763386],
+["Lucas Evangelista","Palmeiras","Brasil","MC",30,"1995-02-06",452269],
 ["Lucas Paquetá","Flamengo","Brasil","MC",20,"1997-08-27",766435],
 ["Lucas Piton","Vasco","Itália","DEF",6,"2000-10-09",1045161],
 ["Lucas Veríssimo","Santos","Brasil","DEF",4,"1995-07-02",699694],
+["Luciano Acosta","Fluminense","Argentina","MC",32,"1994-05-31",521338],
+["Marcelo Lomba","Palmeiras","Brasil","GOL",14,"1986-12-18",122023],
+["Marlon Freitas","Palmeiras","Brasil","MC",17,"1995-03-27",634868],
+["Martinelli","Fluminense","Brasil","MC",8,"2001-10-05",1187836],
+["Matheuzinho","Corinthians","Brasil","DEF",2,"2000-09-08",1174660],
+["Mauricio","Palmeiras","Paraguai","MC",18,"2001-06-22",1059490],
 ["Memphis Depay","Corinthians","Holanda","ATA",10,"1994-02-13",303824],
+["Murilo","Palmeiras","Brasil","DEF",26,"1997-03-27",851514],
 ["Neymar","Santos","Brasil","MC",10,"1992-02-05",19533],
+["Nicolás de la Cruz","Flamengo","Uruguai","MC",18,"1997-06-01",751198],
+["Nonato","Fluminense","Brasil","MC",16,"1998-03-03",951359],
 ["Nuno Moreira","Vasco","Portugal","ATA",17,"1999-06-16",1188608],
+["Paulo Henrique","Vasco","Brasil","DEF",96,"1996-07-25",1200802],
 ["Pedro","Flamengo","Brasil","ATA",9,"1997-06-20",750067],
+["Pedro Raul","Corinthians","Brasil","ATA",18,"1996-11-05",890637],
 ["Philippe Coutinho","Santos","Brasil","MC",11,"1992-06-12",184536],
+["Ramón Sosa","Palmeiras","Paraguai","ATA",19,"1999-08-31",1132960],
+["Raniele","Corinthians","Brasil","MC",14,"1996-12-31",841656],
 ["Robert Renan","Vasco","Brasil","DEF",30,"2003-10-11",1360308],
+["Rodinei","Santos","Brasil","DEF",23,"1992-01-29",400256],
 ["Rodrigo Garro","Corinthians","Argentina","MC",8,"1998-01-04",1093746],
 ["Rony","Santos","Brasil","ATA",33,"1995-05-11",796732],
+["Samuel Lino","Flamengo","Brasil","ATA",16,"1999-12-23",1082941],
+["Samuel Xavier","Fluminense","Brasil","DEF",2,"1990-06-06",307072],
+["Tchê Tchê","Vasco","Brasil","MC",3,"1992-08-30",637718],
+["Thaciano","Santos","Brasil","ATA",16,"1995-05-12",687496],
 ["Thiago Mendes","Vasco","Brasil","MC",23,"1992-03-15",339032],
 ["Thiago Silva","Fluminense","Brasil","DEF",3,"1984-09-22",80562],
 ["Vitor Roque","Palmeiras","Brasil","ATA",9,"2005-02-28",1339347],
+["Willian Arão","Santos","Brasil","MC",15,"1992-03-12",305713],
 ["Yeferson Soteldo","Fluminense","Venezuela","ATA",30,"1997-06-30",495833],
 ["Yuri Alberto","Corinthians","Brasil","ATA",9,"2001-03-18",892752]
 ]
@@ -305,6 +368,10 @@ function stripes(a,b,c,top=12,bottom=24){
  return '<rect width="54" height="36" fill="'+b+'"/><rect width="54" height="'+top+'" fill="'+a+'"/><rect y="'+bottom+'" width="54" height="'+(36-bottom)+'" fill="'+c+'"/>'
 }
 const flags={
+ Chile:'<rect width="54" height="36" fill="white"/><path fill="#d52b1e" d="M0 18h54v18H0z"/><path fill="#0039a6" d="M0 0h18v18H0z"/><path fill="white" d="M9 3l1.4 4.2H15l-3.7 2.7 1.4 4.3L9 11.6l-3.7 2.6 1.4-4.3L3 7.2h4.6z"/>',
+ Peru:'<rect width="54" height="36" fill="#d91023"/><rect x="18" width="18" height="36" fill="white"/>',
+ Inglaterra:'<rect width="54" height="36" fill="white"/><path stroke="#ce1124" stroke-width="7" d="M27 0v36M0 18h54"/>',
+ Equador:stripes('#ffdc00','#034ea2','#e21b36',18,27)+'<ellipse cx="27" cy="18" rx="5" ry="6" fill="#67b8d0" stroke="#bb8125" stroke-width="2"/><path fill="#314534" d="M22 20l4-5 5 5zM19 10l8 1 8-1-8 4z"/>',
  Brasil:'<rect width="54" height="36" fill="#009c3b"/><path fill="#ffdf00" d="M4 18L27 3l23 15-23 15z"/><circle cx="27" cy="18" r="7" fill="#002776"/><path d="M20 16q7-1 13 5" fill="none" stroke="white" stroke-width="1.5"/>',
  Argentina:stripes('#75aadb','white','#75aadb')+'<circle cx="27" cy="18" r="3.4" fill="#ecad20"/>',
  Itália:'<rect width="54" height="36" fill="white"/><path fill="#009246" d="M0 0h18v36H0z"/><path fill="#ce2b37" d="M36 0h18v36H36z"/>',
