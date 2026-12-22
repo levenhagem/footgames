@@ -5,11 +5,63 @@
 <title>Futecross • Cruzadinhas de futebol</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="menu.css">
+<style media="screen">
+:root{--stock:#054c37;--green:#08794e;--line:#dce6df;background:var(--stock);color:#142e24}
+#games{border-bottom:0;text-transform:uppercase;background:#032d23;border-color:#ffffff20}
+#games :is(strong,em,a){color:white}
+#games a:hover{background:#104b39}
+#games a[aria-current]{background:#126346;color:white}
+@media(min-width:1101px){#games a{font-size:14px}}
+@media(max-width:420px){#games a{font-size:12px}}
+body #games strong{font-size:18px;display:flex;align-items:center;letter-spacing:-1px;margin:0 3px 20px}
+#games strong svg{width:34px;height:36px;margin-right:6px;color:#57e7a0}
+#games button{background:none;display:flex;align-items:center;justify-content:center;gap:7px;color:white;padding:9px;font-weight:750;font-size:12px;border-radius:8px}
+#games button:hover{background:#13543e}
+#games #fold{margin-left:auto;padding:4px}
+
+
+@media(min-width:801px){
+ body:has(#games.compact){padding-left:74px}
+ body:has(#games.compact) #games{width:74px;padding-inline:9px}
+ body:has(#games.compact) #games a[title]{font-size:0;gap:0;justify-content:center}
+ body:has(#games.compact) #games strong{font-size:0;flex-direction:column;gap:15px}
+ #games.compact #fold{margin:auto;transform:rotate(180deg)}
+ #games.compact strong svg{margin:0}
+}
+@media(min-width:801px) and (max-width:1100px){body #games strong{font-size:0;justify-content:center}}
+@media(max-width:800px){body #games strong{display:none}}
+
+header nav{border-bottom:4px solid transparent;color:white}
+header h1,.cover h2{font-weight:900;font-style:italic}
+header h1 span,header h1 svg,.cover em,#meta svg{color:#caffd8}
+header button:hover{background:#ffffff20}
+header .new,header .new:hover{background:#caffd8;color:#064632}
+#meta,#meta strong,.cover{color:white}
+#meta i{background:#8bd2b3}
+.cover .art{color:#caffd8}
+form{background:white;border-color:transparent;border-radius:8px;box-shadow:0 0 0 min(2.8vw,22px) white}
+form h2,h3{font-weight:900;text-transform:uppercase}
+form label{font-weight:750}
+select{border:1px solid #bac4c0;background:white;font-weight:600}
+button,select,.primary{border-radius:9px}
+.primary{font-weight:800;text-transform:uppercase}
+header .primary{ text-transform:none }
+section,aside,dialog,#dock{background:white;border-radius:15px;border-color:transparent;box-shadow:0 2px 6px #10251c0d}
+#paper{background:#f7faf8}
+.tools{background:white}
+
+h3{font-size:18px;line-height:29px;letter-spacing:.3px}
+.clue{border-radius:8px}
+.selected,.selected:hover{background:#c6efda;color:#054c37}
+.cell.lit{background:#c6efda}
+.cell.current{background:#08794e}
+@media(max-width:800px){.cover h2{font-weight:900}header .new{white-space:nowrap}}
+</style>
 <body class="setup">
 <nav id="games" aria-label="Jogos">
-<strong>Foot<em>games</em></strong>
-<a href="/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7zM9 9h6v6H9z"/></svg>Futecross</a>
-<a href="foto.html"><svg viewBox="0 0 24 24"><path d="M2 9V4h5m10 0h5v5m0 6v5h-5M7 20H2v-5M6 18c1-6 11-6 12 0"/><circle cx="12" cy="9" r="3.5"/></svg>Quem Tá na Foto?</a>
+<strong><svg viewBox="0 0 36 38" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h32v19q0 9-16 16Q2 30 2 21z"/><path fill="#032d23" stroke="none" d="M9 8h20l-2 5H15v4h9l-2 5h-7v7l-6-4z"/></svg>Foot<em>games</em><button id="fold" aria-expanded="true" aria-label="Recolher menu"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg></button></strong>
+<a title="Futecross" aria-label="Futecross" href="/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7zM9 9h6v6H9z"/></svg>Futecross</a>
+<a title="Quem tá na foto?" aria-label="Quem tá na foto?" href="foto.html"><svg viewBox="0 0 24 24"><path d="M2 9V4h5m10 0h5v5m0 6v5h-5M7 20H2v-5M6 18c1-6 11-6 12 0"/><circle cx="12" cy="9" r="3.5"/></svg>Quem Tá na Foto?</a>
 </nav>
 <header><nav>
 <h1><svg viewBox="0 0 56 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h7M2 21h9M6 30h8"/><circle cx="34" cy="21" r="18"/><path d="M34 14V8M41 19l7-2M38 27l4 7M30 27l-5 7M27 19l-7-2" stroke-width="2"/></g><path fill="currentColor" d="M34 13l8 6-3 9H29l-3-9zM26 5l8 5 8-5-8-2zM17 21l6-4-1-9zm34 0-6-4 1-9zM21 33l7-2 3 8zm26 0-7-2-3 8z"/></svg>Fute<span>cross</span></h1>
@@ -65,5 +117,20 @@
 <p role="alert"></p><footer><button type="button">Cancelar</button><button class="primary" disabled>Jogar agora</button></footer>
 </form></div>
 <dialog id="info"><article></article><footer><button class="primary">Entendi</button></footer></dialog>
+<script type="module">
+const menu=document.querySelector('#games'),fold=document.querySelector('#fold')
+function collapse(on){
+ menu.classList.toggle('compact',on)
+ fold.setAttribute('aria-expanded',String(!on))
+ fold.title=on?'Expandir menu':'Recolher menu'
+ fold.setAttribute('aria-label',fold.title)
+}
+try{collapse(localStorage.getItem('foto.compact')==='1')}catch{collapse(false)}
+fold.onclick=()=>{
+ const on=!menu.classList.contains('compact')
+ collapse(on)
+ try{localStorage.setItem('foto.compact',String(+on))}catch{}
+}
+</script>
 <script type="module" src="app.mjs"></script>
 </html>
