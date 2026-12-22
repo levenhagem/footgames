@@ -124,8 +124,8 @@ section>#portrait{position:relative;padding:0;container-type:inline-size}
 #known svg.shirtNumber{width:clamp(42px,10cqw,54px)}
 #known small{display:block;font-size:10px;letter-spacing:.4px}
 /* Keep light kits distinct from the white card, with or without an arrow. */
-.grid u:is([data-team="Santos"],[data-team="Corinthians"]){position:relative}
-.grid u:is([data-team="Santos"],[data-team="Corinthians"])::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #5264789c;pointer-events:none}
+.grid u:is([data-team="Santos"],[data-team="Corinthians"],[data-team="São Paulo"],[data-team="Bahia"],[data-team="Coritiba"],[data-team="Red Bull Bragantino"]){position:relative}
+.grid u:is([data-team="Santos"],[data-team="Corinthians"],[data-team="São Paulo"],[data-team="Bahia"],[data-team="Coritiba"],[data-team="Red Bull Bragantino"])::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #5264789c;pointer-events:none}
 /* Resultado e histórico */
 #games a{border-radius:6px}
 section,article,#list{box-shadow:none}
@@ -180,6 +180,22 @@ footer{font-weight:500;text-transform:none;color:#c4e5d5}
  #history article{margin:0 11px}
  #actions button{font-size:11px}
 }
+
+[data-team="Cruzeiro"] .value{background:#1846bf}
+[data-team="Bahia"] .value{background:linear-gradient(125deg,white 35%,#0059ad 35% 48%,white 48% 51%,#d81527 51% 64%,white 64%)}
+[data-team="Athletico Paranaense"] .value{background:repeating-linear-gradient(130deg,#161618 0 10px,#d62231 10px 20px)}
+[data-team="Atlético Mineiro"] .value{background:repeating-linear-gradient(90deg,#161616 0 10px,white 10px 20px)}
+[data-team="Botafogo"] .value{background:repeating-linear-gradient(90deg,white 0 13px,#141414 13px 26px)}
+[data-team="Chapecoense"] .value{background:repeating-linear-gradient(90deg,#00715a 0 12px,white 12px 20px);--edge:#00513e}
+[data-team="Remo"] .value{background:#121d3b}
+[data-team="Coritiba"] .value{background:linear-gradient(white 28%,#00603f 28% 47%,white 47% 53%,#00603f 53% 72%,white 72%);--edge:#003d28}
+[data-team="Grêmio"] .value{background:repeating-linear-gradient(90deg,#10a5dd 0 10px,white 10px 13px,#141414 13px 23px,white 23px 26px)}
+[data-team="Vitória"] .value{background:repeating-linear-gradient(#141414 0 8px,#de1526 8px 16px)}
+.grid u[data-team="Mirassol"] .value{background:#ffde00;color:#005238;--edge:white}
+[data-team="Internacional"] .value{background:#df0929;--edge:#92001d}
+[data-team="São Paulo"] .value{background:linear-gradient(white 29%,#df1424 29% 48%,white 48% 52%,#141414 52% 71%,white 71%)}
+.grid u[data-team="Red Bull Bragantino"] .value{background:#f7f7f7;color:#c60720;--edge:white}
+#list button small{color:#506457;font-size:11px;letter-spacing:.4px}
 </style>
 <link rel="stylesheet" href="menu.css">
 <body>
@@ -205,114 +221,11 @@ footer{font-weight:500;text-transform:none;color:#c4e5d5}
 </section>
 
 <div id="history" aria-live="polite"></div>
-<footer>Elencos de dez/2026 · Dados e fotos via <a href="https://www.fotmob.com/">FotMob</a></footer>
+<footer>20 clubes · Elencos de dez/2026 · Dados e fotos via <a href="https://www.fotmob.com/">FotMob</a></footer>
 </main>
 <script type="module">
 // Nome, clube, seleção, posição, camisa, nascimento, ID FotMob
-const roster=[
-["Adson","Vasco","Brasil","ATA",28,"2000-10-06",1255479],
-["Agustín Canobbio","Fluminense","Uruguai","ATA",17,"1998-10-01",840212],
-["Agustín Giay","Palmeiras","Argentina","DEF",4,"2004-01-16",1358345],
-["Agustín Rossi","Flamengo","Argentina","GOL",1,"1995-08-21",616528],
-["Alan Saldivia","Vasco","Uruguai","DEF",4,"2002-04-06",1381731],
-["Alex Sandro","Flamengo","Brasil","DEF",26,"1991-01-26",157865],
-["Alexander Barboza","Palmeiras","Argentina","DEF",2,"1995-03-16",657969],
-["Allan","Corinthians","Brasil","MC",29,"1997-03-03",676625],
-["Álvaro Barreal","Santos","Argentina","ATA",22,"2000-08-17",959915],
-["André Carrillo","Corinthians","Peru","MC",19,"1991-06-14",246414],
-["André Ramalho","Corinthians","Brasil","DEF",5,"1992-02-16",251244],
-["Andreas Pereira","Palmeiras","Brasil","MC",8,"1996-01-01",575779],
-["Andrés Gómez","Vasco","Colômbia","ATA",11,"2002-09-12",1353421],
-["Ayrton Lucas","Flamengo","Brasil","DEF",6,"1997-06-19",578391],
-["Benjamín Rollheiser","Santos","Argentina","MC",32,"2000-03-24",1073365],
-["Bidu","Corinthians","Brasil","DEF",21,"1999-05-04",1130833],
-["Brenner","Vasco","Brasil","ATA",20,"2000-01-16",856464],
-["Breno Bidon","Corinthians","Brasil","MC",7,"2005-02-20",1380775],
-["Bruno Fuchs","Palmeiras","Brasil","DEF",3,"1999-04-01",1043908],
-["Bruno Henrique","Flamengo","Brasil","ATA",27,"1990-12-30",638778],
-["Carlos Cuesta","Vasco","Colômbia","DEF",46,"1999-03-09",834032],
-["Carlos Miguel","Palmeiras","Brasil","GOL",1,"1998-10-09",1043826],
-["Claudio Spinelli","Vasco","Argentina","ATA",77,"1997-01-21",834759],
-["Cuiabano","Vasco","Brasil","DEF",66,"2003-02-16",1476545],
-["Daniel Fuzato","Vasco","Brasil","GOL",13,"1997-07-04",844493],
-["Danilo","Flamengo","Brasil","DEF",13,"1991-07-15",208077],
-["David","Vasco","Brasil","ATA",7,"1995-10-17",656526],
-["Erick Pulgar","Flamengo","Chile","MC",5,"1994-01-15",335606],
-["Éverton","Santos","Brasil","ATA",7,"1996-03-22",528348],
-["Fábio","Fluminense","Brasil","GOL",1,"1980-09-30",30441],
-["Felipe Anderson","Palmeiras","Brasil","ATA",7,"1993-04-15",230190],
-["Felipe Longo","Corinthians","Brasil","GOL",40,"2005-03-05",1648043],
-["Gabriel Barbosa","Santos","Brasil","ATA",9,"1996-08-30",450848],
-["Gabriel Brazão","Santos","Brasil","GOL",77,"2000-10-05",982426],
-["Gabriel Menino","Santos","Brasil","DEF",25,"2000-09-29",1137671],
-["Gabriel Paulista","Corinthians","Brasil","DEF",3,"1990-11-26",177503],
-["Ganso","Fluminense","Brasil","MC",10,"1989-10-12",127400],
-["Germán Cano","Fluminense","Argentina","ATA",14,"1988-01-02",113616],
-["Giorgian De Arrascaeta","Flamengo","Uruguai","MC",10,"1994-06-01",438647],
-["Gonzalo Plata","Flamengo","Equador","ATA",19,"2000-11-01",980311],
-["Guga","Fluminense","Brasil","DEF",23,"1998-08-29",941490],
-["Gui Negão","Corinthians","Brasil","ATA",56,"2007-02-06",1652599],
-["Guilherme Arana","Fluminense","Brasil","DEF",13,"1997-04-14",535596],
-["Guillermo Varela","Flamengo","Uruguai","DEF",2,"1993-03-24",465614],
-["Gustavo Gómez","Palmeiras","Paraguai","DEF",15,"1993-05-06",274392],
-["Gustavo Henrique","Corinthians","Brasil","DEF",13,"1993-03-24",323352],
-["Hércules","Fluminense","Brasil","MC",35,"2000-10-20",1354485],
-["Hugo Souza","Corinthians","Brasil","GOL",1,"1999-01-31",960887],
-["Hulk","Fluminense","Brasil","ATA",7,"1986-07-25",20276],
-["Igor Rabello","Fluminense","Brasil","DEF",21,"1995-04-28",591315],
-["Igor Vinícius","Santos","Brasil","DEF",18,"1997-04-01",916348],
-["Jair","Vasco","Brasil","MC",8,"1994-08-26",543804],
-["Jefferson Savarino","Fluminense","Venezuela","ATA",11,"1996-11-11",501636],
-["Jesse Lingard","Corinthians","Inglaterra","ATA",77,"1992-12-15",299215],
-["Jhon Arias","Palmeiras","Colômbia","MC",11,"1997-09-21",1023030],
-["João Paulo","Santos","Brasil","GOL",34,"1995-06-29",535896],
-["João Schmidt","Santos","Brasil","MC",5,"1993-05-19",345905],
-["Joaquín Piquerez","Palmeiras","Uruguai","DEF",22,"1998-08-24",861661],
-["Jorge Carrascal","Flamengo","Colômbia","ATA",15,"1998-05-25",784834],
-["Jorginho","Flamengo","Itália","MC",21,"1991-12-20",282775],
-["José López","Palmeiras","Argentina","ATA",42,"2000-12-06",1216079],
-["Kevin Serna","Fluminense","Colômbia","ATA",90,"1997-12-17",1109119],
-["Léo","Vasco","Brasil","GOL",1,"1995-03-20",577950],
-["Léo Ortiz","Flamengo","Brasil","DEF",3,"1996-01-03",845976],
-["Léo Pereira","Flamengo","Brasil","DEF",4,"1996-01-31",523801],
-["Luan Peres","Santos","Brasil","DEF",14,"1994-07-19",763386],
-["Lucas Evangelista","Palmeiras","Brasil","MC",30,"1995-02-06",452269],
-["Lucas Paquetá","Flamengo","Brasil","MC",20,"1997-08-27",766435],
-["Lucas Piton","Vasco","Itália","DEF",6,"2000-10-09",1045161],
-["Lucas Veríssimo","Santos","Brasil","DEF",4,"1995-07-02",699694],
-["Luciano Acosta","Fluminense","Argentina","MC",32,"1994-05-31",521338],
-["Marcelo Lomba","Palmeiras","Brasil","GOL",14,"1986-12-18",122023],
-["Marlon Freitas","Palmeiras","Brasil","MC",17,"1995-03-27",634868],
-["Martinelli","Fluminense","Brasil","MC",8,"2001-10-05",1187836],
-["Matheuzinho","Corinthians","Brasil","DEF",2,"2000-09-08",1174660],
-["Mauricio","Palmeiras","Paraguai","MC",18,"2001-06-22",1059490],
-["Memphis Depay","Corinthians","Holanda","ATA",10,"1994-02-13",303824],
-["Murilo","Palmeiras","Brasil","DEF",26,"1997-03-27",851514],
-["Neymar","Santos","Brasil","MC",10,"1992-02-05",19533],
-["Nicolás de la Cruz","Flamengo","Uruguai","MC",18,"1997-06-01",751198],
-["Nonato","Fluminense","Brasil","MC",16,"1998-03-03",951359],
-["Nuno Moreira","Vasco","Portugal","ATA",17,"1999-06-16",1188608],
-["Paulo Henrique","Vasco","Brasil","DEF",96,"1996-07-25",1200802],
-["Pedro","Flamengo","Brasil","ATA",9,"1997-06-20",750067],
-["Pedro Raul","Corinthians","Brasil","ATA",18,"1996-11-05",890637],
-["Philippe Coutinho","Santos","Brasil","MC",11,"1992-06-12",184536],
-["Ramón Sosa","Palmeiras","Paraguai","ATA",19,"1999-08-31",1132960],
-["Raniele","Corinthians","Brasil","MC",14,"1996-12-31",841656],
-["Robert Renan","Vasco","Brasil","DEF",30,"2003-10-11",1360308],
-["Rodinei","Santos","Brasil","DEF",23,"1992-01-29",400256],
-["Rodrigo Garro","Corinthians","Argentina","MC",8,"1998-01-04",1093746],
-["Rony","Santos","Brasil","ATA",33,"1995-05-11",796732],
-["Samuel Lino","Flamengo","Brasil","ATA",16,"1999-12-23",1082941],
-["Samuel Xavier","Fluminense","Brasil","DEF",2,"1990-06-06",307072],
-["Tchê Tchê","Vasco","Brasil","MC",3,"1992-08-30",637718],
-["Thaciano","Santos","Brasil","ATA",16,"1995-05-12",687496],
-["Thiago Mendes","Vasco","Brasil","MC",23,"1992-03-15",339032],
-["Thiago Silva","Fluminense","Brasil","DEF",3,"1984-09-22",80562],
-["Vitor Roque","Palmeiras","Brasil","ATA",9,"2005-02-28",1339347],
-["Willian Arão","Santos","Brasil","MC",15,"1992-03-12",305713],
-["Yeferson Soteldo","Fluminense","Venezuela","ATA",30,"1997-06-30",495833],
-["Yuri Alberto","Corinthians","Brasil","ATA",9,"2001-03-18",892752]
-]
+import roster from './elencos-2026.mjs'
 const $=s=>document.querySelector(s)
 const q=$('#q'),list=$('#list'),next=$('#next'),play=$('#play'),result=$('#result')
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
@@ -367,7 +280,7 @@ function finish(win){
   '<div><dt>Chutes</dt><dd>'+used.size+'<small>/8</small></dd></div>'+
   '<div><dt>Tempo</dt><dd>'+time+'</dd></div>'+
   '<div><dt>Vitórias seguidas</dt><dd>'+streak+'</dd></div></dl>'
- summary='Footgames • Quem tá na foto? '+(win?used.size:'X')+'/8\n'+[...used].map(p=>p.stats.map((v,i)=>v===target.stats[i]?'🟩':'⬜').join('')).join('\n')
+ summary='Footgames • Quem tá na foto? '+(win?used.size:'X')+'/8\n'+[...used].map(p=>p.stats.map((v,i)=>v==null?'➖':v===target.stats[i]?'🟩':'⬜').join('')).join('\n')
  share.hidden=false
  if(win&&effects()){
   for(let i=0;i<24;i++){
@@ -384,6 +297,7 @@ function progress(){
  $('#counter').textContent='Chute '+(used.size+1)+' de 8'
  $('#bars').innerHTML='<i class="on"></i>'.repeat(used.size+1)+'<i></i>'.repeat(7-used.size)
 }
+const missingPhotos=new Set()
 async function start(){
  next.hidden=share.hidden=true
  notice.textContent=''
@@ -396,7 +310,7 @@ async function start(){
  $('figure').replaceChildren()
  used.clear()
  $('#known').replaceChildren()
- const pool=players.filter(p=>p!==target)
+ const pool=players.filter(p=>p!==target && p.stats[4]!=null && !missingPhotos.has(p.id))
  const end=Date.now()+16000
  while(pool.length && Date.now()<end){
   const candidate=pool.splice(Math.floor(Math.random()*pool.length),1)[0]
@@ -404,7 +318,11 @@ async function start(){
   img.alt='Jogador misterioso'
   img.referrerPolicy='no-referrer'
   img.src='https://images.fotmob.com/image_resources/playerimages/'+candidate.id+'.png'
-  if(!await Promise.race([img.decode().then(()=>true,()=>false),new Promise(r=>setTimeout(()=>r(false),5000))]))continue
+  const status=await Promise.race([img.decode().then(()=>img.naturalWidth>=48?'ready':'missing',()=>'missing'),new Promise(r=>setTimeout(()=>r('timeout'),4500))])
+  if(status!=='ready'){
+   if(status==='missing')missingPhotos.add(candidate.id)
+   continue
+  }
   startedAt=performance.now()
   target=candidate
   photo=img
@@ -418,7 +336,24 @@ async function start(){
  next.textContent='Tentar novamente'
  next.hidden=false
 }
+const stripesV=(color,width=4)=>'<path stroke="'+color+'" stroke-width="'+width+'" d="M12 5v30M20 7v28M28 5v30"/>'
+const bands=(color)=>'<path stroke="'+color+'" stroke-width="5" d="M9 12H31M9 22H31M9 32H31"/>'
+const trim=color=>'<path stroke="'+color+'" stroke-width="2" fill="none" d="M14 4q6 9 12 0M2 14l6 3m24 0 6-3"/>'
 const kits={
+ Cruzeiro:['#1c49c7',trim('#fff')],
+ Bahia:['white','<path stroke="#0059ad" stroke-width="4" d="M10 33L28 5"/><path stroke="#d81527" stroke-width="4" d="M14 35L31 8"/>'],
+ 'Athletico Paranaense':['#d62231','<path stroke="#141516" stroke-width="4" d="M9 22l14-15M9 33L31 9M18 35l13-15"/>'],
+ 'Atlético Mineiro':['#181818',stripesV('white')+trim('white')],
+ Botafogo:['white',stripesV('#121212',4.7)+trim('#121212')],
+ Chapecoense:['#00715a',stripesV('white',3.5)+trim('#f1b968')],
+ Remo:['#121d3b',trim('white')],
+ Coritiba:['#fff','<path stroke="#00603f" stroke-width="3" d="M9 15h22M9 20h22"/>'+trim('#00603f')],
+ Grêmio:['#10a5dd',stripesV('white',5)+stripesV('#15181d',3)+trim('#111')],
+ Vitória:['#141414',bands('#e12331')+trim('#e12331')],
+ Mirassol:['#ffde00',trim('#007445')],
+ Internacional:['#df0929',trim('white')],
+ 'São Paulo':['#fff','<path stroke="#de1424" stroke-width="4" d="M9 14h22"/><path stroke="#141414" stroke-width="4" d="M9 19h22"/>'+trim('#d31223')],
+ 'Red Bull Bragantino':['#fafafa',trim('#dc1628')],
  Flamengo:['#181818','<path stroke="#e21019" stroke-width="6" d="M9 12H31M9 24H31"/><path stroke="#d51620" stroke-width="2" d="M4 11l4-5 6-2m12 0 6 2 4 5"/>'],
  Palmeiras:['#006141','<path fill="none" stroke="white" d="M14 3q6 10 12 0"/>'],
  Vasco:['#19191e','<path fill="white" d="M9 25L28 4l4 2-1 4L9 34Z"/>'],
@@ -434,7 +369,27 @@ function shirt(team){
 function stripes(a,b,c,top=12,bottom=24){
  return '<rect width="54" height="36" fill="'+b+'"/><rect width="54" height="'+top+'" fill="'+a+'"/><rect y="'+bottom+'" width="54" height="'+(36-bottom)+'" fill="'+c+'"/>'
 }
+const field=color=>'<rect width="54" height="36" fill="'+color+'"/>'
+const star=(x,y,color,size=1)=>'<path transform="translate('+x+' '+y+') scale('+size+')" fill="'+color+'" d="M0-6 1.5-2H6L2.5 1 4 5 0 2.7-4 5-2.5 1-6-2H-1.5Z"/>'
+const vertical=(a,b,c)=>field(b)+'<path fill="'+a+'" d="M0 0h18v36H0z"/><path fill="'+c+'" d="M36 0h18v36H36z"/>'
+const crossFlag=(a,b)=>field(a)+'<path stroke="'+b+'" stroke-width="6" d="M19 0v36M0 18h54"/>'
 const flags={
+ Espanha:stripes('#ad1519','#ffda14','#ad1519',9,27)+'<path fill="#af1723" d="M13 14h8v7l-4 2-4-2z"/>',
+ México:vertical('#006747','white','#ce1126')+'<circle cx="27" cy="18" r="4" fill="#986327" stroke="#27784a"/>',
+ Camarões:vertical('#007a5e','#ce1126','#fcd116')+star(27,18,'gold'),
+ Angola:stripes('#ce1126','#111','#111',18,24)+star(27,18,'gold')+'<path d="M23 10a9 9 0 1 1-2 15l13 2" fill="none" stroke="gold" stroke-width="2"/>',
+ Bolívia:stripes('#d52b1e','#f9e300','#007934'),
+ 'Estados Unidos':field('white')+Array.from({length:7},(_,i)=>'<rect y="'+i*72/13+'" width="54" height="2.78" fill="#b22234"/>').join('')+'<rect width="23" height="19" fill="#3c3b6e"/>'+Array.from({length:20},(_,i)=>star(3+4*(i%5),3+4*Math.floor(i/5),'white',.21)).join(''),
+ Marrocos:field('#c1272d')+'<path fill="none" stroke="#006233" stroke-width="2" d="M27 8l6 18-15-11h18L21 26z"/>',
+ Ucrânia:stripes('#0057b7','#ffdd00','#ffdd00',18,24),
+ Guiné:vertical('#ce1126','#fcd116','#009460'),
+ Panamá:field('white')+'<path fill="#d21034" d="M27 0h27v18H27z"/><path fill="#005293" d="M0 18h27v18H0z"/>'+star(13,9,'#005293')+star(41,27,'#d21034'),
+ Moçambique:stripes('#009739','black','#ffdc00')+'<path d="M0 12h54M0 24h54" stroke="white"/><path d="M0 0l24 18L0 36z" fill="#d21034"/>'+star(9,18,'gold'),
+ Croácia:stripes('#f00','white','#171796')+Array.from({length:13},(_,i)=>'<rect x="'+(22+(2*i%5)*2)+'" y="'+(13+Math.floor(2*i/5)*2)+'" width="2" height="2" fill="#d00"/>').join(''),
+ Gana:stripes('#ce1126','#fcd116','#006b3f')+star(27,18,'black'),
+ 'Cabo Verde':field('#003893')+'<path stroke="white" stroke-width="9" d="M0 23h54"/><path stroke="#cf2027" stroke-width="3" d="M0 23h54"/>'+Array.from({length:10},(_,i)=>star(18+9*Math.sin(i*Math.PI/5),23+9*Math.cos(i*Math.PI/5),'gold',.32)).join(''),
+ Dinamarca:crossFlag('#c8102e','white'),
+ Suécia:crossFlag('#006aa7','#fecc00'),
  Chile:'<rect width="54" height="36" fill="white"/><path fill="#d52b1e" d="M0 18h54v18H0z"/><path fill="#0039a6" d="M0 0h18v18H0z"/><path fill="white" d="M9 3l1.4 4.2H15l-3.7 2.7 1.4 4.3L9 11.6l-3.7 2.6 1.4-4.3L3 7.2h4.6z"/>',
  Peru:'<rect width="54" height="36" fill="#d91023"/><rect x="18" width="18" height="36" fill="white"/>',
  Inglaterra:'<rect width="54" height="36" fill="white"/><path stroke="#ce1124" stroke-width="7" d="M27 0v36M0 18h54"/>',
@@ -473,6 +428,7 @@ async function guess(p){
  const card=document.createElement('article')
  card.innerHTML='<strong>'+p.name+'</strong><span>'+p.stats[0]+'</span><div class="grid">'+p.stats.map((v,i)=>{
   const t=target.stats[i],match=t===v
+  if(v==null)return '<b style="--i:'+i+'"><u aria-label="Número não informado">—</u>CAMISA</b>'
   const hint=!match&&i>=3?arrow(v<t):''
   const kit=i===4&&p.stats[0]===target.stats[0]?' data-team="'+p.stats[0]+'"':''
   return '<b style="--i:'+i+'"><u'+kit+' class="'+(match?'yes':'')+'">'+(i===0?shirt(v):i===1?flag(v):i>=3?'<data class="value" value="'+v+'">'+v+'</data>':v)+hint+'</u>'+['TIME','PAÍS','POS.','IDADE','CAMISA'][i]+'</b>'
@@ -495,6 +451,11 @@ async function guess(p){
   progress()
  }
 }
+const duplicates=new Map()
+for(const p of players){
+ const key=clean(p.name)
+ duplicates.set(key,(duplicates.get(key)||0)+1)
+}
 function suggest(){
  list.replaceChildren()
  const term=clean(q.value.trim())
@@ -504,7 +465,8 @@ function suggest(){
  list.scrollTop=0
  for(const p of matches){
   const btn=document.createElement('button')
-  btn.innerHTML='<div>'+p.name+'</div><b>'+p.stats[2]+'</b>'
+  const detail=duplicates.get(clean(p.name))>1?'<small>'+p.stats[3]+' anos'+(p.stats[4]?' · Nº '+p.stats[4]:'')+'</small>':''
+  btn.innerHTML='<div>'+p.name+detail+'</div><b>'+p.stats[2]+'</b>'
   btn.onclick=()=>guess(p)
   list.append(btn)
  }
