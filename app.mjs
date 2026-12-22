@@ -125,7 +125,22 @@ function refresh(){
   completed+=Number(full)
  }
  for(const c of cells.values())if(c.text.textContent!==c.answer)correct=false
- $('progress').max=words.length;$('progress').value=completed
+ const meter=$('progress')
+ meter.max=words.length
+ meter.value=completed
+ meter.setAttribute('aria-label','Palavras preenchidas')
+ let segments=$('#segments')
+ if(!segments){
+  segments=make('div')
+  segments.id='segments'
+  segments.setAttribute('aria-hidden','true')
+  meter.after(segments)
+ }
+ if(segments.childElementCount!==words.length){
+  segments.style.setProperty('--columns',words.length>12?Math.ceil(words.length/2):words.length)
+  segments.replaceChildren(...words.map(()=>make('span')))
+ }
+ Array.from(segments.children).forEach((bar,i)=>bar.classList.toggle('done',i<completed))
  $('#score').textContent=completed+' de '+words.length
  if(correct&&!won)message('<h2>✓ Parabéns! Você completou a cruzadinha.</h2><p>Tempo de jogo: '+$('time').textContent+'</p>','Voltar à grade')
  won=correct
