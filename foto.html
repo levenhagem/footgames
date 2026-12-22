@@ -26,12 +26,14 @@ i{height:6px;border-radius:8px;background:#dce7e0;flex:1}
 .on,button#next{background:#08794e;color:white}
 #search{position:relative;margin-top:12px}
 input,button{font:inherit;color:inherit;border:0;background:white}
-input{width:100%;border:1px solid #c6d8cd;border-radius:12px;padding:15px 16px;font-weight:600}
-input:focus{outline:2px solid #08794e}
-button{cursor:pointer;font-weight:750;padding:13px;border-radius:10px}
-#list{position:absolute;top:calc(100% + 5px);width:100%;max-height:235px;overflow:auto;padding:0;border-radius:0;z-index:2}
+input{width:100%;height:54px;border:2px solid #bac4c0;border-radius:5px;padding:0 22px;font-weight:500}
+input:focus{outline:none;border-color:#171b19}
+#list{position:absolute;top:100%;left:0;width:100%;max-height:min(320px,46dvh);overflow:auto;padding:0;border-radius:0 0 6px 6px;scrollbar-color:#848b90 white;z-index:2}
 #list:empty{display:none}
-#list button svg{width:26px;height:26px}#list button{border-radius:0;align-items:center;display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px}
+#list button div{display:grid;gap:2px;font-size:14px;line-height:1.12;font-weight:900;color:#1b2526}
+#list button span{font-size:11px;font-weight:600;color:#526166}
+#list button b{display:grid;place-items:center;background:#899cb0;color:white;font-size:11px;font-weight:850;border-radius:4px;min-width:29px;height:27px;text-shadow:0 1px 2px #0005}
+#list button{min-height:49px;padding:8px 19px;border-radius:0;align-items:center;display:flex;width:100%;justify-content:space-between;text-align:left;gap:10px}
 #list button:hover,#list button:focus{background:#c6efda;color:#064c34;outline-offset:-2px}
 span,p,footer{color:#52695e;font-size:14px;font-weight:600}
 p{line-height:1.6;margin:15px 0}
@@ -108,35 +110,35 @@ const roster=[
 ["Fábio","Fluminense","Brasil","GOL",1,"1980-09-30",30441],
 ["Gabriel Barbosa","Santos","Brasil","ATA",9,"1996-08-30",450848],
 ["Gabriel Brazão","Santos","Brasil","GOL",77,"2000-10-05",982426],
-["Gabriel Paulista","Corinthians","Brasil","ZAG",3,"1990-11-26",177503],
+["Gabriel Paulista","Corinthians","Brasil","DEF",3,"1990-11-26",177503],
 ["Ganso","Fluminense","Brasil","MC",10,"1989-10-12",127400],
 ["Germán Cano","Fluminense","Argentina","ATA",14,"1988-01-02",113616],
 ["Giorgian De Arrascaeta","Flamengo","Uruguai","MC",10,"1994-06-01",438647],
-["Guilherme Arana","Fluminense","Brasil","ZAG",13,"1997-04-14",535596],
-["Gustavo Gómez","Palmeiras","Paraguai","ZAG",15,"1993-05-06",274392],
-["Gustavo Henrique","Corinthians","Brasil","ZAG",13,"1993-03-24",323352],
+["Guilherme Arana","Fluminense","Brasil","DEF",13,"1997-04-14",535596],
+["Gustavo Gómez","Palmeiras","Paraguai","DEF",15,"1993-05-06",274392],
+["Gustavo Henrique","Corinthians","Brasil","DEF",13,"1993-03-24",323352],
 ["Hugo Souza","Corinthians","Brasil","GOL",1,"1999-01-31",960887],
 ["Hulk","Fluminense","Brasil","ATA",7,"1986-07-25",20276],
 ["Jhon Arias","Palmeiras","Colômbia","MC",11,"1997-09-21",1023030],
-["Joaquín Piquerez","Palmeiras","Uruguai","ZAG",22,"1998-08-24",861661],
+["Joaquín Piquerez","Palmeiras","Uruguai","DEF",22,"1998-08-24",861661],
 ["José López","Palmeiras","Argentina","ATA",42,"2000-12-06",1216079],
 ["Léo","Vasco","Brasil","GOL",1,"1995-03-20",577950],
-["Léo Ortiz","Flamengo","Brasil","ZAG",3,"1996-01-03",845976],
-["Léo Pereira","Flamengo","Brasil","ZAG",4,"1996-01-31",523801],
-["Luan Peres","Santos","Brasil","ZAG",14,"1994-07-19",763386],
+["Léo Ortiz","Flamengo","Brasil","DEF",3,"1996-01-03",845976],
+["Léo Pereira","Flamengo","Brasil","DEF",4,"1996-01-31",523801],
+["Luan Peres","Santos","Brasil","DEF",14,"1994-07-19",763386],
 ["Lucas Paquetá","Flamengo","Brasil","MC",20,"1997-08-27",766435],
-["Lucas Piton","Vasco","Itália","ZAG",6,"2000-10-09",1045161],
-["Lucas Veríssimo","Santos","Brasil","ZAG",4,"1995-07-02",699694],
+["Lucas Piton","Vasco","Itália","DEF",6,"2000-10-09",1045161],
+["Lucas Veríssimo","Santos","Brasil","DEF",4,"1995-07-02",699694],
 ["Memphis Depay","Corinthians","Holanda","ATA",10,"1994-02-13",303824],
 ["Neymar","Santos","Brasil","MC",10,"1992-02-05",19533],
 ["Nuno Moreira","Vasco","Portugal","ATA",17,"1999-06-16",1188608],
 ["Pedro","Flamengo","Brasil","ATA",9,"1997-06-20",750067],
 ["Philippe Coutinho","Santos","Brasil","MC",11,"1992-06-12",184536],
-["Robert Renan","Vasco","Brasil","ZAG",30,"2003-10-11",1360308],
+["Robert Renan","Vasco","Brasil","DEF",30,"2003-10-11",1360308],
 ["Rodrigo Garro","Corinthians","Argentina","MC",8,"1998-01-04",1093746],
 ["Rony","Santos","Brasil","ATA",33,"1995-05-11",796732],
 ["Thiago Mendes","Vasco","Brasil","MC",23,"1992-03-15",339032],
-["Thiago Silva","Fluminense","Brasil","ZAG",3,"1984-09-22",80562],
+["Thiago Silva","Fluminense","Brasil","DEF",3,"1984-09-22",80562],
 ["Vitor Roque","Palmeiras","Brasil","ATA",9,"2005-02-28",1339347],
 ["Yeferson Soteldo","Fluminense","Venezuela","ATA",30,"1997-06-30",495833],
 ["Yuri Alberto","Corinthians","Brasil","ATA",9,"2001-03-18",892752]
@@ -247,10 +249,12 @@ function suggest(){
  list.replaceChildren()
  const term=clean(q.value.trim())
  if((term.match(/[a-z]/g)||[]).length<2)return
- for(const p of players){
-  if(used.has(p)||!clean(p.name+' '+(aliases[p.name]||'')+' '+p.stats[0]).includes(term))continue
+ const rank=p=>clean(p.name).startsWith(term)?0:clean(p.name+' '+(aliases[p.name]||'')).includes(term)?1:clean(p.stats[0]).includes(term)?2:3
+ const matches=players.filter(p=>!used.has(p)&&rank(p)<3).sort((a,b)=>rank(a)-rank(b))
+ list.scrollTop=0
+ for(const p of matches){
   const btn=document.createElement('button')
-  btn.innerHTML=p.name+shirt(p.stats[0])
+  btn.innerHTML='<div>'+p.name+'<span>'+p.stats[0]+'</span></div><b>'+p.stats[2]+'</b>'
   btn.onclick=()=>guess(p)
   list.append(btn)
  }
@@ -258,7 +262,7 @@ function suggest(){
 }
 q.onfocus=q.oninput=suggest
 $('#search').onkeydown=e=>{
- if(e.key==='Escape')list.replaceChildren()
+ if(e.key==='Escape'){q.focus();list.replaceChildren();return}
  if(e.key==='Enter'&&e.target===q&&list.children.length===1)list.firstElementChild.click()
  if(['ArrowDown','ArrowUp'].includes(e.key)){
   e.preventDefault()
