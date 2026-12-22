@@ -71,8 +71,6 @@ u:has(.rail){display:grid;grid-template-columns:minmax(0,1fr) 28%}
 @media(prefers-reduced-motion:reduce){.grid b{animation:none}}
 @media(min-width:1101px){body #games a{font-size:14px}}
 @media(max-width:420px){body #games a{font-size:12px}}
-#history article:first-child{border-color:#63e7a3;box-shadow:inset 4px 0 #20b968}
-#history article:first-child>strong:before{content:"Último chute";float:right;font-size:10px;color:#086242;background:#daf8e8;padding:4px 6px;border-radius:5px;margin-left:5px}
 .on:nth-child(n+5){background:#efbd24}.on:nth-child(7){background:#f18321}.on:nth-child(8){background:#dc3b40}
 .grid u[data-team]{background:transparent;gap:0}
 .grid u[data-team] .value{display:grid;place-items:center;text-box:normal;height:100%;width:100%;color:white;font-weight:900;font-size:clamp(18px,4vw,24px);-webkit-text-stroke:2.5px var(--edge,#141619);paint-order:stroke fill;text-shadow:0 1px 2px #0008}
@@ -313,7 +311,7 @@ function flag(country){
  return '<svg class="flag" viewBox="0 0 54 36" role="img" aria-label="'+country+'"><title>'+country+'</title>'+flags[country]+'</svg>'
 }
 function arrow(up){
- return '<span class="rail"><svg role="img" aria-label="'+(up?'Maior':'Menor')+'" viewBox="0 0 16 28"><path transform="rotate('+(up?0:180)+' 8 14)" d="M2 9l6-6 6 6M2 17l6-6 6 6M2 25l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+ return '<span class="rail"><svg role="img" aria-label="'+(up?'Maior':'Menor')+'" viewBox="0 0 16 28"><path transform="rotate('+(up?0:180)+' 8 14)" d="M2 17l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 }
 async function guess(p){
  if(play.hidden||q.disabled||used.has(p))return
@@ -358,7 +356,6 @@ function suggest(){
   btn.onclick=()=>guess(p)
   list.append(btn)
  }
- if(!list.children.length)list.textContent='Nenhum jogador disponível'
 }
 q.onfocus=q.oninput=suggest
 $('#search').onkeydown=e=>{
